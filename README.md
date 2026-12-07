@@ -2,6 +2,10 @@
 
 Este repositório reúne **sete trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
 
+**Acesse online:** [curso.rangelbruno.org](https://curso.rangelbruno.org) (não precisa instalar nada).
+
+> A geração de aula com o OpenMAIC só funciona rodando o projeto na sua máquina. No site online, o resto do curso funciona normalmente.
+
 ---
 
 ## Trilha 1 — Repensando as Melhores Práticas do Claude Code
