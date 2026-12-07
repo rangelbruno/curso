@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import {
-  BookOpen,
+  ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, BookOpen,
   Bot,
   Calendar,
   CheckCircle2,
@@ -12,6 +12,8 @@ import {
   Layers,
   Map as MapIcon,
   Menu,
+  Mic,
+  ClipboardCheck,
   Moon,
   Sun,
   Network,
@@ -25,6 +27,7 @@ import { SDN_MODULES } from './data/sdNotesData';
 import { OSSU_MODULES } from './data/ossuCsData';
 import { AI_ADVENT_MODULES } from './data/aiAdventData';
 import { SD11_META, SD11_MODULES, type SD11LabTab } from './data/sd11Data';
+import { HTS_MODULES } from './data/howToSpeakData';
 import { ModuleView } from './components/ModuleView';
 import { DecisionLabView, TemplatesView } from './components/DecisionLab';
 import { SystemDesignLabView } from './components/SystemDesignLab';
@@ -39,8 +42,9 @@ import { AIAdventLabView } from './components/AIAdventLab';
 import { OpenMAICView } from './components/OpenMAICView';
 import { SD11LabView } from './components/SD11Lab';
 import { SD11OverviewView, SD11ReferencesView } from './components/SD11Reference';
+import { HowToSpeakPracticeView } from './components/HowToSpeakPractice';
 
-type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11';
+type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11' | 'como-falar';
 type ActiveRoute = string;
 
 const TRACK_META: Record<
@@ -109,6 +113,15 @@ const TRACK_META: Record<
     firstRoute: 'sd11-overview',
     nextAfterModules: 'sd11-refs',
   },
+  'como-falar': {
+    badge: 'MIT OpenCourseWare • CC BY-NC-SA 4.0',
+    title: 'Como Falar',
+    subtitle: 'Baseado na aula How To Speak, de Patrick Winston (MIT)',
+    mobileTitle: 'Como Falar — Winston',
+    modulesLabel: 'Módulos 01–07 — A aula',
+    firstRoute: HTS_MODULES[0].id,
+    nextAfterModules: 'hts-pratica',
+  },
 };
 
 export function App() {
@@ -137,6 +150,7 @@ export function App() {
       <span>Tema {lightTheme ? 'escuro' : 'claro'}</span>
     </button>
   );
+  const [home, setHome] = useState(true);
   const [track, setTrack] = useState<TrackId>('claude-code');
   const [active, setActive] = useState<ActiveRoute>(COURSE_MODULES[0].id);
   const [studioModuleId, setStudioModuleId] = useState<string | null>(null);
@@ -168,6 +182,7 @@ export function App() {
     ...OSSU_MODULES,
     ...AI_ADVENT_MODULES,
     ...SD11_MODULES,
+    ...HTS_MODULES,
   ];
   const trackModules =
     track === 'claude-code'
@@ -180,7 +195,9 @@ export function App() {
             ? OSSU_MODULES
             : track === 'sd-11'
               ? SD11_MODULES
-              : AI_ADVENT_MODULES;
+              : track === 'como-falar'
+                ? HTS_MODULES
+                : AI_ADVENT_MODULES;
 
   const trackCompletedCount = trackModules.filter((m) => completed[m.id]).length;
   const trackPct = Math.round((trackCompletedCount / trackModules.length) * 100);
@@ -189,6 +206,7 @@ export function App() {
   const currentIndex = trackModules.findIndex((m) => m.id === active);
   const currentModule = currentIndex >= 0 ? trackModules[currentIndex] : null;
   const meta = TRACK_META[track];
+  const TrackIcon = { "claude-code": Cpu, "system-design": Network, "sd-notes": Layers, "ossu-cs-br": GraduationCap, "ai-advent": Sparkles, "sd-11": Database, "como-falar": Mic }[track];
 
   const navigate = (route: ActiveRoute) => {
     setActive(route);
@@ -197,11 +215,43 @@ export function App() {
   };
 
   const switchTrack = (nextTrack: TrackId) => {
+    setHome(false);
     setTrack(nextTrack);
     setActive(TRACK_META[nextTrack].firstRoute);
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (home) {
+    const tracks = [
+      ['claude-code', Cpu, 'Claude Code', 'Agentes e automação', COURSE_MODULES.length],
+      ['system-design', Network, 'System Design', 'Arquitetura de sistemas', SD_MODULES.length],
+      ['sd-notes', Layers, '28 Casos Práticos', 'Estudos de arquitetura', SDN_MODULES.length],
+      ['ossu-cs-br', GraduationCap, 'Ciência da Computação', 'Currículo OSSU BR', OSSU_MODULES.length],
+      ['ai-advent', Sparkles, 'Fundamentos de IA', 'Inteligência artificial', AI_ADVENT_MODULES.length],
+      ['sd-11', Database, '11 Conceitos de System Design', 'Sistemas distribuídos', SD11_MODULES.length],
+      ['como-falar', Mic, 'Como Falar', 'Comunicação e oratória', HTS_MODULES.length],
+    ] as const;
+    return <div className="campus">
+      <header className="campus-top"><strong><AudioLines /> Atlas<span> / </span>Academia</strong>{themeButton}</header>
+      <main className="campus-main">
+        <section className="campus-hero">
+          <div className="terrain" aria-hidden="true"><Terrain /></div>
+          <div className="hero-copy"><span className="campus-label">ATLAS DE HABILIDADES</span>
+            <h1>Habilidades<br/><em>na prática.</em></h1>
+            <p>Aprenda a abrir uma palestra, comunicar ideias com clareza, projetar sistemas e trabalhar com IA.</p>
+            <a href="#trilhas">Explorar trilhas <ArrowRight size={17}/></a>
+          </div>
+        </section>
+        <section id="trilhas"><header className="catalog-head"><h2>Trilhas de estudo</h2><small>{tracks.length} trilhas · {allModules.length} módulos</small></header>
+        <div className="catalog-grid">{tracks.map(([id, Icon, title, description, count], index) =>
+          <button className="catalog-card" key={id} onClick={() => switchTrack(id)}>
+            <div className="card-top"><Icon size={25}/><ArrowUpRight size={18}/></div>
+            <small>TRILHA {String(index + 1).padStart(2, '0')}</small><h3>{title}</h3><p>{description}</p>
+            <span className="card-count"><BookOpen size={14}/>{count} módulos</span>
+          </button>)}</div></section>
+      </main></div>;
+  }
 
   return (
     <>
@@ -215,79 +265,29 @@ export function App() {
 
       <div className="app-shell" data-track={track}>
         <aside id="course-menu" className={`sidebar ${menuOpen ? 'open' : ''}`}>
-          <div>
-            <span className="brand-badge">{meta.badge}</span>
-            <h2 className="brand-title">{meta.title}</h2>
-            <p className="brand-sub">{meta.subtitle}</p>
+          <div className="sidebar-tools">
+            <button className="back-to-catalog" onClick={() => { setHome(true); setMenuOpen(false); window.scrollTo(0, 0); }}>
+              <ArrowLeft size={16} /> Página inicial
+            </button>
             {themeButton}
           </div>
-
-          <div>
-            <div className="nav-section-label">Trilhas do Curso</div>
-            <div className="track-switcher">
-              <button
-                className={`track-btn ${track === 'claude-code' ? 'active' : ''}`}
-                onClick={() => switchTrack('claude-code')}
-              >
-                <Cpu size={14} />
-                <span>Claude Code</span>
-              </button>
-              <button
-                className={`track-btn ${track === 'system-design' ? 'active' : ''}`}
-                onClick={() => switchTrack('system-design')}
-              >
-                <Network size={14} />
-                <span>Roadmap HLD</span>
-              </button>
-              <button
-                className={`track-btn ${track === 'sd-notes' ? 'active' : ''}`}
-                onClick={() => switchTrack('sd-notes')}
-              >
-                <Compass size={14} />
-                <span>28 Casos</span>
-              </button>
-              <button
-                className={`track-btn ${track === 'ossu-cs-br' ? 'active' : ''}`}
-                onClick={() => switchTrack('ossu-cs-br')}
-              >
-                <GraduationCap size={14} />
-                <span>Ciência Comp.</span>
-              </button>
-              <button
-                className={`track-btn ${track === 'ai-advent' ? 'active' : ''}`}
-                onClick={() => switchTrack('ai-advent')}
-              >
-                <Sparkles size={14} />
-                <span>Calendário IA</span>
-              </button>
-              <button
-                className={`track-btn ${track === 'sd-11' ? 'active' : ''}`}
-                onClick={() => switchTrack('sd-11')}
-              >
-                <Database size={14} />
-                <span>11 Conceitos</span>
-              </button>
+          <section className="sidebar-summary" aria-label="Resumo da trilha">
+            <div className="sidebar-heading">
+              <span className="course-symbol"><TrackIcon size={23} /></span>
+              <h2 className="brand-title">{meta.title}</h2>
             </div>
-          </div>
-
-          <div className="progress-card">
-            <div className="progress-header">
-              <span>Progresso da trilha</span>
-              <strong>
-                {trackCompletedCount}/{trackModules.length} ({trackPct}%)
-              </strong>
+            <div className="sidebar-progress">
+              <span>{trackCompletedCount} de {trackModules.length} módulos concluídos</span>
+              <strong>{trackPct}%</strong>
             </div>
-            <div className="progress-track">
+            <div className="progress-track" role="progressbar" aria-label="Progresso da trilha" aria-valuenow={trackPct} aria-valuemin={0} aria-valuemax={100}>
               <div className="progress-fill" style={{ width: `${trackPct}%` }} />
             </div>
-            <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginTop: 6 }}>
-              Total geral: {totalCompletedCount}/{allModules.length} módulos
-            </div>
-          </div>
+          </section>
 
           <div>
             <div className="nav-section-label">{meta.modulesLabel}</div>
-            <nav className="nav-list">
+            <nav className="nav-list module-index" aria-label="Módulos da trilha">
               {trackModules.map((m) => (
                 <div key={m.id} style={{ display: 'contents' }}>
                 {track === 'sd-11' &&
@@ -299,6 +299,7 @@ export function App() {
                 <button
                   key={m.id}
                   className={`nav-item ${active === m.id ? 'active' : ''}`}
+                  aria-current={active === m.id ? "page" : undefined}
                   onClick={() => navigate(m.id)}
                 >
                   <span className="nav-num">{m.number}</span>
@@ -424,6 +425,17 @@ export function App() {
                 </button>
               </nav>
             )}
+            {track === 'como-falar' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'hts-pratica' ? 'active' : ''}`}
+                  onClick={() => navigate('hts-pratica')}
+                >
+                  <ClipboardCheck size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Checklist do Palestrante</span>
+                </button>
+              </nav>
+            )}
             {track === 'ai-advent' && (
               <nav className="nav-list">
                 <button
@@ -456,12 +468,19 @@ export function App() {
               </button>
             </nav>
           </div>
+          <details key={track} className="sidebar-about">
+            <summary>Sobre a trilha</summary>
+            <p>{meta.subtitle}</p>
+            <small>{meta.badge}</small>
+            <p>Progresso geral: {totalCompletedCount}/{allModules.length} módulos</p>
+          </details>
         </aside>
 
         <main className="main-area">
           {currentModule && (
             <ModuleView
               key={currentModule.id}
+              trackIcon={TrackIcon}
               module={currentModule}
               isCompleted={Boolean(completed[currentModule.id])}
               onToggleComplete={() => toggleComplete(currentModule.id)}
@@ -519,6 +538,7 @@ export function App() {
           )}
           {active === 'sd11-lab' && <SD11LabView key={sd11Tab} initialTab={sd11Tab} />}
           {active === 'sd11-refs' && <SD11ReferencesView />}
+          {active === 'hts-pratica' && <HowToSpeakPracticeView onOpenModule={(id) => navigate(id)} />}
 
           {track === 'system-design' && (
             <footer className="course-attribution">
@@ -598,6 +618,20 @@ export function App() {
             </footer>
           )}
 
+          {track === 'como-falar' && (
+            <footer className="course-attribution">
+              Trilha Como Falar baseada na aula{' '}
+              <a href="https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/" target="_blank" rel="noreferrer">
+                How To Speak
+              </a>
+              , de Patrick Winston, publicada pelo MIT OpenCourseWare sob licença{' '}
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">
+                CC BY-NC-SA 4.0
+              </a>
+              . Texto em PT-BR próprio, com citações traduzidas da transcrição.
+            </footer>
+          )}
+
           {track === 'ai-advent' && (
             <footer className="course-attribution">
               Trilha Fundamentos de IA em 9 Janelas adaptada para Português do Brasil a partir da
@@ -619,3 +653,14 @@ export function App() {
 }
 
 export default App;
+
+function Terrain() {
+  const point = (x: number, y: number) => {
+    const peak = (cx: number, cy: number, spread: number) => Math.exp(-((x-cx)**2 + (y-cy)**2) / spread);
+    const z = 2.9 * peak(0, 0, 1.8) + 1.4 * peak(2, -1, 0.7) + 1.1 * peak(-2, 1, 0.9);
+    return `${285 + (x-y)*42},${220 + (x+y)*14 - z*51}`;
+  };
+  const axes = Array.from({length: 47}, (_, i) => (i-23)/7);
+  return <svg viewBox="0 0 570 350" focusable="false">{axes.flatMap((a,i) =>
+    [false,true].map(flip => <polyline key={i+String(flip)} points={axes.map(b => flip ? point(a,b) : point(b,a)).join(' ')} fill="none" stroke="currentColor" strokeWidth=".85"/>))}</svg>;
+}

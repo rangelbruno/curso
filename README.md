@@ -1,6 +1,6 @@
 # Plataforma de Cursos em Engenharia de Software e Ciência da Computação (PT-BR)
 
-Este repositório reúne **seis trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
+Este repositório reúne **sete trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
 
 ---
 
@@ -126,6 +126,27 @@ Os `.md` são gerados a partir de `src/data/sd11Data.ts` com `node scripts/gerar
 - **11 diagramas** (um por conceito) e **quiz** em cada módulo
 - **Laboratório com 11 simuladores**: derrubar peças, percentis, retentativas, deploy canário, escala, JOINs, caixa eletrônico passo a passo, índice, LSM × B-tree, banco certo, cadeia síncrona × fila e idempotência
 - **Bibliografia comentada** (33 referências, filtro por conceito e por grátis)
+
+---
+
+## Trilha 7 — Como Falar (Patrick Winston, MIT)
+
+> Baseada na aula **[How To Speak](https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/)**, de **Patrick Winston**, publicada pelo **MIT OpenCourseWare** sob licença **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**. Texto próprio em PT-BR, com citações traduzidas da transcrição.
+
+### Módulos — A aula (`modulos/como-falar/`)
+Os `.md` são gerados a partir de `src/data/howToSpeakData.ts` com `node scripts/gerar-md-como-falar.ts`. Edite o arquivo de dados, não os `.md`.
+
+1. [A fórmula e como começar](modulos/como-falar/01-a-formula-e-como-comecar.md)
+2. [Quatro heurísticas](modulos/como-falar/02-quatro-heuristicas.md)
+3. [Hora, lugar, quadro e objetos](modulos/como-falar/03-hora-lugar-quadro-e-objetos.md)
+4. [Os crimes dos slides](modulos/como-falar/04-os-crimes-dos-slides.md)
+5. [Informar e inspirar](modulos/como-falar/05-informar-e-inspirar.md)
+6. [Persuadir e ser lembrado](modulos/como-falar/06-persuadir-e-ser-lembrado.md)
+7. [Como terminar](modulos/como-falar/07-como-terminar.md)
+
+### Na plataforma
+- **Quiz** em cada módulo
+- **Checklist do Palestrante** (19 itens, cada um ligado ao módulo de origem) e **estrela de Winston** para preencher com a sua ideia
 
 ---
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  type LucideIcon,
   ArrowLeft,
   ArrowRight,
   Bot,
@@ -30,6 +31,7 @@ import { AIAdventVisual } from './AIAdventVisual';
 import { SD11Diagram } from './SD11Visual';
 
 interface ModuleViewProps {
+  trackIcon: LucideIcon;
   module: CourseModule;
   isCompleted: boolean;
   onToggleComplete: () => void;
@@ -40,6 +42,7 @@ interface ModuleViewProps {
 }
 
 export function ModuleView({
+  trackIcon: TrackIcon,
   module,
   isCompleted,
   onToggleComplete,
@@ -122,7 +125,7 @@ export function ModuleView({
   return (
     <article key={module.id}>
       <header className="lesson-cover">
-        <div className="cover-art" aria-hidden="true"><div className="bot-screen"><i /><i /></div><span>✦</span></div>
+        <div className="lesson-symbol" aria-hidden="true"><TrackIcon strokeWidth={1.25} /></div>
       <div className="top-meta">
         <span className="pill coral">Módulo {module.number}</span>
         <span className="pill">
@@ -169,7 +172,7 @@ export function ModuleView({
         <section className="card" key={section.title}>
           <h2 className="card-title">{section.title}</h2>
           {section.paragraphs.map((p, idx) => (
-            <p key={idx} style={{ color: 'var(--reading-text, #dedbd3)', marginTop: 0 }}>
+            <p className="lesson-paragraph" key={idx} style={{ color: 'var(--reading-text, #dedbd3)', marginTop: 0 }}>
               {p}
             </p>
           ))}

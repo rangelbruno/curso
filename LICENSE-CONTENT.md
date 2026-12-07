@@ -11,6 +11,7 @@ O **conteúdo** (textos, tabelas, quizzes, diagramas e módulos em Markdown) seg
 | 4 — Ciência da Computação | Integrado de [ossu/computer-science-br](https://github.com/ossu/computer-science-br) e [Universidade Brasileira Livre](https://github.com/Universidade-Livre/ciencia-da-computacao) | Crédito e direitos dos projetos de origem. |
 | 5 — Fundamentos de IA em 9 Janelas | Texto próprio, inspirado no [AI Advent Calendar](https://ai-advent-calendar.replit.app/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) para o texto próprio. |
 | 6 — 11 Conceitos de System Design | Material original. Cita *Designing Data-Intensive Applications*, 2ª ed. (Kleppmann e Riccomini), sem reproduzir o livro. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) |
+| 7 — Como Falar | Texto próprio, baseado na aula [How To Speak](https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/), de Patrick Winston (MIT OpenCourseWare). Citações traduzidas da transcrição. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR), herdada da fonte. Uso não comercial. |
 
 Para reutilizar o conteúdo CC BY-SA: cite "rangelbruno/curso", indique as mudanças e compartilhe sob a mesma licença.
 
