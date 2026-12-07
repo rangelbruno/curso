@@ -194,6 +194,93 @@ npm run preview
 
 ---
 
+## Deploy em uma VPS (Nginx)
+
+A plataforma é um site estático. O build gera a pasta `dist/`, e o Nginx serve esses arquivos. A VPS não precisa de Node.
+
+A versão online ([curso.rangelbruno.org](https://curso.rangelbruno.org)) roda assim. Nos exemplos abaixo, troque `usuario@seu-servidor` e `curso.seudominio.com` pelos seus valores.
+
+### 1. DNS
+
+Crie um registro `A` com o nome do subdomínio apontando para o IP da VPS. Exemplo: `curso` → `203.0.113.10`.
+
+### 2. Primeiro deploy
+
+1. Gere o build na sua máquina:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+2. Crie a pasta na VPS e envie os arquivos:
+
+   ```bash
+   ssh usuario@seu-servidor 'sudo mkdir -p /var/www/curso && sudo chown $USER /var/www/curso'
+   rsync -az --delete dist/ usuario@seu-servidor:/var/www/curso/
+   ```
+
+3. Crie `/etc/nginx/sites-available/curso` na VPS:
+
+   ```nginx
+   server {
+       listen 80;
+       listen [::]:80;
+       server_name curso.seudominio.com;
+
+       root /var/www/curso;
+       index index.html;
+
+       # SPA: rota desconhecida volta para o index.html
+       location / {
+           try_files $uri $uri/ /index.html;
+       }
+
+       # index.html sem cache, para o navegador pegar o build novo
+       location = /index.html {
+           add_header Cache-Control "no-cache";
+       }
+
+       # arquivos com hash no nome: cache longo
+       location /assets/ {
+           expires 1y;
+           add_header Cache-Control "public, immutable";
+           try_files $uri =404;
+       }
+
+       # o OpenMAIC só existe no ambiente local
+       location /openmaic-api/ {
+           return 404;
+       }
+   }
+   ```
+
+4. Ative o site e recarregue o Nginx:
+
+   ```bash
+   sudo ln -s /etc/nginx/sites-available/curso /etc/nginx/sites-enabled/curso
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+5. Ative o HTTPS com o [Certbot](https://certbot.eff.org/). Ele também renova o certificado sozinho:
+
+   ```bash
+   sudo certbot --nginx -d curso.seudominio.com --redirect
+   ```
+
+### 3. Atualizar o site
+
+Depois do primeiro deploy, não precisa mexer no Nginx. Basta gerar o build e enviar de novo:
+
+```bash
+npm run build
+rsync -az --delete dist/ usuario@seu-servidor:/var/www/curso/
+```
+
+> A geração de aula com o OpenMAIC não funciona na VPS. Ela depende de um serviço local na porta 3200 (veja [Integração com OpenMAIC](#integração-com-openmaic-openmaic)).
+
+---
+
 ## Licença
 
 - **Código** (`src/`, `scripts/`, configurações): [MIT](LICENSE).
