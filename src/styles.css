@@ -2637,3 +2637,24 @@ th {
 .sidebar-about { border-top:1px solid var(--border); padding:12px 6px 0; color:var(--text-muted); font-size:13px; }
 .sidebar-about summary { cursor:pointer; padding:6px 0; }
 .sidebar-about p { margin:8px 0; }
+
+/* Rodapé do site: GitHub à esquerda, PR Tecnologia à direita */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.site-footer a:hover { color: var(--text); text-decoration: underline; }

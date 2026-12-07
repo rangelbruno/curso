@@ -4,6 +4,7 @@ import {
   Bot,
   Calendar,
   CheckCircle2,
+  Download,
   Compass,
   Cpu,
   FileCode2,
@@ -250,6 +251,7 @@ export function App() {
             <small>TRILHA {String(index + 1).padStart(2, '0')}</small><h3>{title}</h3><p>{description}</p>
             <span className="card-count"><BookOpen size={14}/>{count} módulos</span>
           </button>)}</div></section>
+        <SiteFooter />
       </main></div>;
   }
 
@@ -646,6 +648,8 @@ export function App() {
               , com laboratórios interativos de Tokenização, Contexto, Busca Semântica e Tool Calling.
             </footer>
           )}
+
+          <SiteFooter />
         </main>
       </div>
     </>
@@ -653,6 +657,19 @@ export function App() {
 }
 
 export default App;
+
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <a href="https://github.com/rangelbruno/curso" target="_blank" rel="noreferrer">
+        <Download size={15} aria-hidden="true" /> Baixe o código no GitHub
+      </a>
+      <a href="https://prtecnologia.com.br/" target="_blank" rel="noreferrer">
+        PR Tecnologia
+      </a>
+    </footer>
+  );
+}
 
 function Terrain() {
   const point = (x: number, y: number) => {
