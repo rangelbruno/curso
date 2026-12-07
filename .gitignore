@@ -1,0 +1,17 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OpenMAIC: projeto de terceiros (THU-MAIC/OpenMAIC), clonado à parte. Contém .env.local.
+openmaic/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Artefatos locais
+.playwright-mcp/
+*.log
+.DS_Store

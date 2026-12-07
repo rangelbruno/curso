@@ -1,0 +1,175 @@
+# Plataforma de Cursos em Engenharia de Software e Ciência da Computação (PT-BR)
+
+Este repositório reúne **seis trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
+
+---
+
+## Trilha 1 — Repensando as Melhores Práticas do Claude Code
+
+> Recriado e expandido a partir da palestra **"Rethinking Claude Code Best Practices"**, ministrada por **Lydia Hallie** (*Member of Technical Staff* na Anthropic, time do Claude Code) no **AI Engineer CODE 2026**.
+
+| Responsabilidade Antiga (Humano no Loop) | Onde Fica Agora |
+| :--- | :--- |
+| **Direcionar** o agente passo a passo | **Modelo** (ex.: Opus 5.5 / Fable 5.2) |
+| **Aprovar** cada comando manualmente | **Auto Mode** (classificador + regras) |
+| **Restringir / Dizer não** ao que não pode ocorrer | **Deny Rules** (harness) + **Sandbox / Nuvem** (ambiente) |
+| **Verificar** o resultado linha a linha | **Testes, Hooks e CI** |
+| **Iniciar e acompanhar** cada sessão | **Orquestrador** (ex.: *Claude Code Projects*) |
+
+### Módulos — Claude Code (`modulos/`)
+1. [Módulo 01 — O Novo Modelo Mental: Saindo do Loop com Segurança](modulos/01-introducao-e-novo-modelo-mental.md)
+2. [Módulo 02 — Enxugando o `CLAUDE.md` e Auditando Prompts](modulos/02-enxugando-o-claudemd-e-prompt-audit.md)
+3. [Módulo 03 — Auto Mode vs. Deny Rules: Classificação não é Garantia](modulos/03-auto-mode-vs-deny-rules.md)
+4. [Módulo 04 — Sandbox no SO e Sessões na Nuvem](modulos/04-sandbox-e-sessoes-na-nuvem.md)
+5. [Módulo 05 — Verificação em Checkpoints e Hooks (`exit 2`)](modulos/05-verificacao-checkpoints-e-hooks.md)
+6. [Módulo 06 — CI Compartilhado, Revisão em Camadas e Orquestração](modulos/06-ci-revisao-e-orquestracao.md)
+7. [Módulo 07 — Plano Prático de Adoção em 4 Passos](modulos/07-guia-pratico-de-adocao.md)
+
+### Templates Prontos (`templates/`)
+- [`templates/CLAUDE.md.exemplo`](templates/CLAUDE.md.exemplo)
+- [`templates/settings.json.exemplo`](templates/settings.json.exemplo)
+- [`templates/hooks-settings.json.exemplo`](templates/hooks-settings.json.exemplo)
+- [`templates/hooks/check-tests-exit2.sh`](templates/hooks/check-tests-exit2.sh)
+
+---
+
+## Trilha 2 — System Design (Roadmap HLD)
+
+> Traduzido, adaptado e transformado em plataforma interativa a partir de **[One-stop System Design Resource](https://github.com/abhishekgoyal17/one-stop-system-design-resource)** por **Engineering Atlas** ([engineering-atlas.in](https://engineering-atlas.in/)) sob licença **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (uso educacional não comercial com atribuição).
+
+### Módulos — Roadmap HLD (`modulos/system-design/`)
+1. [Parte I — Fundamentos de Engenharia (Caps. 01 a 06)](modulos/system-design/01-fundamentos-de-engenharia.md)
+2. [Parte II — Princípios Centrais e Estimativas (Caps. 07 a 13b)](modulos/system-design/02-principios-e-estimativas.md)
+3. [Parte III — Building Blocks Essenciais (Caps. 14 a 24b)](modulos/system-design/03-blocos-de-construcao.md)
+4. [Parte IV — Engenharia de Sistemas Distribuídos (Caps. 25 a 34)](modulos/system-design/04-sistemas-distribuidos.md)
+5. [Parte V — Resiliência, Recuperação e Produção (Caps. 35 a 46)](modulos/system-design/05-resiliencia-e-producao.md)
+6. [Parte VI — Padrões de Arquitetura (Caps. 47 a 53)](modulos/system-design/06-padroes-de-arquitetura.md)
+7. [Parte VII — 76 Problemas Clássicos & Soluções](modulos/system-design/07-problemas-e-solucoes.md)
+8. [Parte VIII — Preparação para Entrevistas, Planos e Números](modulos/system-design/08-preparacao-entrevistas-e-referencia.md)
+
+---
+
+## Trilha 3 — 28 Casos Práticos (System Design Notes)
+
+> Adaptado a partir de **[liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes)** (notas de estudo baseadas em *System Design Interview — Vol. 1 & 2*).
+
+### Módulos — 28 Capítulos (`modulos/system-design-notes/`)
+1. [Caps. 01–03 — Escala (0 a Milhões), Estimativas e Framework](modulos/system-design-notes/01-escala-estimativas-e-framework.md)
+2. [Caps. 04–07 — Rate Limiter, Consistent Hashing, KV Store & Snowflake](modulos/system-design-notes/02-blocos-centrais.md)
+3. [Caps. 08–11 — URL Shortener, Web Crawler, Notificações & News Feed](modulos/system-design-notes/03-sistemas-web-classicos.md)
+4. [Caps. 12–15 — Chat, Autocomplete, YouTube & Google Drive](modulos/system-design-notes/04-tempo-real-busca-e-midia.md)
+5. [Caps. 16–19 — Proximity, Nearby Friends, Google Maps & Kafka](modulos/system-design-notes/05-geo-e-mensageria.md)
+6. [Caps. 20–24 — Métricas, Ad Clicks, Hotel, Email & S3](modulos/system-design-notes/06-observabilidade-dados-reservas-s3.md)
+7. [Caps. 25–28 — Leaderboard, Pagamentos, Carteira Digital & Bolsa](modulos/system-design-notes/07-reservas-storage-e-fintech.md)
+
+---
+
+## Trilha 4 — Ciência da Computação (OSSU CS BR / Universidade Brasileira Livre)
+
+> Integrado a partir de **[ossu/computer-science-br](https://github.com/ossu/computer-science-br)** e **[Universidade-Livre/ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao)** sob licença **MIT** (diretrizes SBC e UFRGS).
+
+### Módulos — Currículo Completo (`modulos/ossu-cs-br/`)
+0. [Guia Inicial — Ciência da Computação Autodidata, Método de Estudo & Git](modulos/ossu-cs-br/00-fundamentos-e-metodo-de-estudo.md)
+1. [1ª Etapa — Bases de Hardware, Matemática Discreta, Linguagens e Python I](modulos/ossu-cs-br/01-etapa-01-bases-computacao-e-matematica.md)
+2. [2ª Etapa — Cálculo I, Álgebra Linear I, Estruturas de Dados, Python II e POO](modulos/ossu-cs-br/02-etapa-02-calculo-estruturas-e-poo.md)
+3. [3ª Etapa — Algoritmos em Grafos, Arquitetura I, Estatística, Cálculo II e Haskell](modulos/ossu-cs-br/03-etapa-03-grafos-arquitetura-e-paradigma-funcional.md)
+4. [4ª Etapa — Análise de Algoritmos, Métodos Numéricos, Banco de Dados, Arquitetura II e Prolog](modulos/ossu-cs-br/04-etapa-04-algoritmos-bd-arquitetura-e-logica.md)
+5. [5ª Etapa — Redes, Engenharia de Software, Sistemas Operacionais, Otimização e Gráfica](modulos/ossu-cs-br/05-etapa-05-redes-engenharia-so-e-grafica.md)
+6. [6ª Etapa — Linguagens Formais, IA, Sistemas Distribuídos, Teoria dos Grafos e Cálculo III](modulos/ossu-cs-br/06-etapa-06-automatos-ia-distribuidos-e-calculo-iii.md)
+7. [7ª Etapa — Teoria da Computação, Deep Learning, Compiladores, Quântica e Pesquisa](modulos/ossu-cs-br/07-etapa-07-teoria-deep-learning-compiladores-e-quantica.md)
+8. [Especializações, Eletivas, Cursos Extras e Próximos Passos](modulos/ossu-cs-br/08-especializacoes-eletivas-e-proximo-passo.md)
+
+---
+
+## Trilha 5 — Fundamentos de IA em 9 Janelas (Calendário da IA)
+
+> Adaptado para Português do Brasil a partir da ideia do **[AI Advent Calendar](https://ai-advent-calendar.replit.app/)**, trazendo a **Casa das 9 Janelas** interativa, diagramas visuais e um **Laboratório de IA** prático (Tokenizador, Janela de Contexto, Busca Semântica e Tool Calling + MCP).
+
+### Módulos — Calendário da IA (`modulos/ai-advent/`)
+1. [Janela 01 — RAG: Busca + Geração](modulos/ai-advent/01-rag.md)
+2. [Janela 02 — Inferência: O Momento de Fazer Sentido](modulos/ai-advent/02-inference.md)
+3. [Janela 03 — Embeddings: Significado com Coordenadas](modulos/ai-advent/03-embeddings.md)
+4. [Janela 04 — Janela de Contexto: A Mesa de Trabalho do Modelo](modulos/ai-advent/04-context-window.md)
+5. [Janela 05 — Tokens: Os Pequenos Blocos de Construção](modulos/ai-advent/05-tokens.md)
+6. [Janela 06 — Busca Semântica: Buscar pelo que Você Quer Dizer](modulos/ai-advent/06-semantic-search.md)
+7. [Janela 07 — MCP: Uma Tomada Comum para Ferramentas de IA](modulos/ai-advent/07-mcp.md)
+8. [Janela 08 — Modelos: Diferentes Tipos de Mentes](modulos/ai-advent/08-models.md)
+9. [Janela 09 — Tool Calling: Quando a IA Dá um Passo](modulos/ai-advent/09-tool-calling.md)
+
+### Recursos Interativos na Plataforma Web
+- **35 diagramas SVG** (Engineering Atlas) + **27 diagramas arquiteturais** dos 28 casos práticos
+- **Calculadoras Back-of-the-Envelope & Disponibilidade** + **Simuladores de Decisões** (Claude Code e System Design)
+- **Catálogo filtrável dos 76 Problemas** + **Explorador detalhado dos 28 Capítulos** (APIs, schemas, deep dives e referências)
+- **Planos de Estudo (2 / 6 / 12 semanas)**, **Apêndice de Números** e **Glossário pesquisável**
+- **Integração com OpenMAIC (`openmaic/`)**: gere salas de aula interativas multi-agente (professor + colegas IA, quadro branco e quiz) a partir de qualquer módulo diretamente na plataforma (**OpenMAIC Studio** ou botão dentro de cada módulo)
+
+---
+
+## Trilha 6 — 11 Conceitos de System Design (básico → avançado)
+
+> Baseada em **Designing Data-Intensive Applications, 2ª ed.** (Martin Kleppmann e Chris Riccomini, O'Reilly, 2026). Páginas citadas da edição em português, *Projetando Aplicações com Uso Intensivo de Dados* (Novatec). Texto, diagramas e simuladores são material original.
+
+### Módulos — 11 Conceitos (`modulos/sd-11-conceitos/`)
+Os `.md` são gerados a partir de `src/data/sd11Data.ts` com `node scripts/gerar-md-sd11.ts`. Edite o arquivo de dados, não os `.md`.
+
+| Nível | Conceitos |
+| :--- | :--- |
+| Básico | 01 Todo sistema segue o mesmo diagrama • 02 Confiabilidade, escalabilidade e manutenibilidade • 03 Por que os sistemas falham |
+| Intermediário | 04 Entregar sem quebrar produção • 05 Escalar horizontalmente • 06 SQL ou NoSQL? Conte os JOINs • 07 Transações: o caixa eletrônico |
+| Avançado | 08 Índices • 09 Árvores LSM × árvores B • 10 O banco certo para cada pergunta • 11 Como os serviços se comunicam |
+
+- [Plano e mapa de referências](modulos/sd-11-conceitos/00-referencias-e-plano.md)
+- [Índice dos módulos](modulos/sd-11-conceitos/README.md)
+
+### Na plataforma
+- **Mapa da trilha** com os 3 níveis
+- **11 diagramas** (um por conceito) e **quiz** em cada módulo
+- **Laboratório com 11 simuladores**: derrubar peças, percentis, retentativas, deploy canário, escala, JOINs, caixa eletrônico passo a passo, índice, LSM × B-tree, banco certo, cadeia síncrona × fila e idempotência
+- **Bibliografia comentada** (33 referências, filtro por conceito e por grátis)
+
+---
+
+## Integração com OpenMAIC (`openmaic/`)
+
+O [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) é **opcional** e **não faz parte deste repositório** (a pasta `openmaic/` está no `.gitignore`). Sem ele, a plataforma funciona normalmente; só os botões de "Gerar Aula Multi-Agente" ficam indisponíveis.
+
+Para usar a integração, clone o OpenMAIC dentro da pasta do projeto e siga a instalação dele:
+
+```bash
+git clone https://github.com/THU-MAIC/OpenMAIC.git openmaic
+```
+
+- **Plataforma de Cursos (Vite)**: `http://localhost:5173` (proxy `/openmaic-api` → `http://127.0.0.1:3200/api`; mude com a variável `VITE_OPENMAIC_PROXY_TARGET`)
+- **OpenMAIC**: `http://localhost:3200`
+- **Modelos de IA**: configure na interface do OpenMAIC (**Settings → Model Services**) ou no `.env.local` dele. Nunca versione esse arquivo.
+
+---
+
+## Como Rodar a Plataforma Web
+
+Para subir a plataforma (e o OpenMAIC, se ele estiver clonado em `openmaic/` com um script `start-openmaic.sh`):
+
+```bash
+./start.sh
+```
+
+Ou apenas o frontend Vite:
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Licença
+
+- **Código** (`src/`, `scripts/`, configurações): [MIT](LICENSE).
+- **Conteúdo** (textos, diagramas e módulos em `modulos/`): veja [LICENSE-CONTENT.md](LICENSE-CONTENT.md). O conteúdo original usa CC BY-SA 4.0. A Trilha 2 mantém CC BY-NC-SA 4.0, herdada da fonte. As trilhas adaptadas creditam os autores originais.

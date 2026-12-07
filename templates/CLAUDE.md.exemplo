@@ -1,0 +1,30 @@
+# =====================================================================
+# EXEMPLO DE COMPARAÇÃO: CLAUDE.md (Antes vs. Depois)
+# Baseado na palestra "Rethinking Claude Code Best Practices" (Lydia Hallie)
+# =====================================================================
+
+# ❌ ANTES (Otimizado para modelos antigos como Opus 4.5 — EVITE)
+# ---------------------------------------------------------------------
+# IMPORTANT! This project uses TypeScript, React 19, Vite, and Vitest!
+# NEVER edit files without reading package.json first!
+# Components live in src/components/ and tests live in src/**/*.test.ts!
+# ALWAYS run npm test after making changes!
+# NEVER read .env files or run git push --force!
+# ---------------------------------------------------------------------
+# Por que remover?
+# 1. Stack e estrutura de pastas são visíveis no próprio código.
+# 2. "IMPORTANT!" / "NEVER!" causam desvio e tool calls extras em modelos novos.
+# 3. Proibições de segurança (.env, force push) pertencem a deny rules no settings.json.
+# 4. Obrigatoriedade de rodar testes pertence a Hooks (TaskCompleted / Stop).
+
+# ✅ DEPOIS (Enxuto — apenas o que o modelo NÃO vê no código)
+# ---------------------------------------------------------------------
+
+# Contexto do Projeto
+
+## Dependências Legadas Não Referenciadas no Código
+- O módulo `src/billing/` ainda alimenta relatórios noturnos do serviço legado `legacy-erp-sync` via tabela `billing_events_v1` no Postgres. Não renomeie colunas dessa tabela nem altere o formato do payload JSON sem atualizar o contrato externo do ERP.
+
+## Ambiente e Convenções Externas
+- Os testes de integração de pagamento exigem o mock server externo configurado via variável de ambiente `PAYMENT_SANDBOX_URL` (injetada como network secret na nuvem).
+- Commits nesta branch disparam deploy automático em preview; mantenha migrações de banco compatíveis com rollback (backward-compatible).

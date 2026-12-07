@@ -1,0 +1,621 @@
+import { useLayoutEffect, useState } from 'react';
+import {
+  BookOpen,
+  Bot,
+  Calendar,
+  CheckCircle2,
+  Compass,
+  Cpu,
+  FileCode2,
+  FlaskConical,
+  GraduationCap,
+  Layers,
+  Map as MapIcon,
+  Menu,
+  Moon,
+  Sun,
+  Network,
+  Database,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { COURSE_MODULES } from './data/courseData';
+import { SD_MODULES } from './data/systemDesignData';
+import { SDN_MODULES } from './data/sdNotesData';
+import { OSSU_MODULES } from './data/ossuCsData';
+import { AI_ADVENT_MODULES } from './data/aiAdventData';
+import { SD11_META, SD11_MODULES, type SD11LabTab } from './data/sd11Data';
+import { ModuleView } from './components/ModuleView';
+import { DecisionLabView, TemplatesView } from './components/DecisionLab';
+import { SystemDesignLabView } from './components/SystemDesignLab';
+import { ProblemsCatalogView, StudyReferenceView } from './components/SystemDesignReference';
+import { SDNotesExplorerView } from './components/SDNotesExplorer';
+import {
+  OssuCurriculumExplorerView,
+  OssuSpecializationsView,
+} from './components/OssuCurriculumExplorer';
+import { AIAdventCalendarView } from './components/AIAdventCalendarView';
+import { AIAdventLabView } from './components/AIAdventLab';
+import { OpenMAICView } from './components/OpenMAICView';
+import { SD11LabView } from './components/SD11Lab';
+import { SD11OverviewView, SD11ReferencesView } from './components/SD11Reference';
+
+type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11';
+type ActiveRoute = string;
+
+const TRACK_META: Record<
+  TrackId,
+  {
+    badge: string;
+    title: string;
+    subtitle: string;
+    mobileTitle: string;
+    modulesLabel: string;
+    firstRoute: string;
+    nextAfterModules: string;
+  }
+> = {
+  'claude-code': {
+    badge: 'AI Engineer CODE 2026 • PT-BR',
+    title: 'Repensando o Claude Code',
+    subtitle: 'Baseado na palestra de Lydia Hallie (Anthropic)',
+    mobileTitle: 'Claude Code — Boas Práticas',
+    modulesLabel: 'Módulos — Claude Code',
+    firstRoute: COURSE_MODULES[0].id,
+    nextAfterModules: 'lab',
+  },
+  'system-design': {
+    badge: 'Engineering Atlas • CC BY-NC-SA 4.0',
+    title: 'System Design (Roadmap)',
+    subtitle: 'Baseado em One-stop System Design Resource',
+    mobileTitle: 'System Design — Roadmap',
+    modulesLabel: 'Partes I–VIII — Roadmap HLD',
+    firstRoute: SD_MODULES[0].id,
+    nextAfterModules: 'sd-lab',
+  },
+  'sd-notes': {
+    badge: 'System Design Notes • Vol. 1 & 2',
+    title: '28 Casos Práticos',
+    subtitle: 'Baseado em liquidslr/system-design-notes',
+    mobileTitle: 'System Design — 28 Casos',
+    modulesLabel: 'Módulos — 28 Capítulos',
+    firstRoute: SDN_MODULES[0].id,
+    nextAfterModules: 'sdn-explorer',
+  },
+  'ossu-cs-br': {
+    badge: 'OSSU CS BR • UBL (MIT)',
+    title: 'Ciência da Computação',
+    subtitle: 'Baseado em ossu/computer-science-br',
+    mobileTitle: 'Ciência da Computação — OSSU BR',
+    modulesLabel: 'Etapas — Currículo UBL',
+    firstRoute: OSSU_MODULES[0].id,
+    nextAfterModules: 'ossu-grade',
+  },
+  'ai-advent': {
+    badge: 'Calendário da IA • PT-BR',
+    title: 'Fundamentos de IA em 9 Janelas',
+    subtitle: 'Inspirado no AI Advent Calendar — conceitos essenciais com analogias e visuais',
+    mobileTitle: 'Calendário da IA — 9 Janelas',
+    modulesLabel: 'Janelas 01–09 — Conceitos',
+    firstRoute: 'ai-advent-calendar',
+    nextAfterModules: 'ai-advent-lab',
+  },
+  'sd-11': {
+    badge: 'DDIA 2ª ed. • Kleppmann & Riccomini',
+    title: '11 Conceitos de System Design',
+    subtitle: 'Do diagrama ao motor do banco — básico ao avançado',
+    mobileTitle: 'System Design — 11 Conceitos',
+    modulesLabel: 'Conceitos 01–11',
+    firstRoute: 'sd11-overview',
+    nextAfterModules: 'sd11-refs',
+  },
+};
+
+export function App() {
+  const [lightTheme, setLightTheme] = useState(() => {
+    try {
+      return localStorage.getItem('curso-tema') === 'claro';
+    } catch {
+      return false;
+    }
+  });
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = lightTheme ? 'light' : 'dark';
+    try {
+      localStorage.setItem('curso-tema', lightTheme ? 'claro' : 'escuro');
+    } catch {
+      // A preferência continua válida para a sessão.
+    }
+  }, [lightTheme]);
+
+  const themeButton = (
+    <button className="btn theme-toggle" aria-label="Tema claro" aria-pressed={lightTheme}
+      title={lightTheme ? 'Ativar tema escuro' : 'Ativar tema claro'}
+      onClick={() => setLightTheme(value => !value)}>
+      {lightTheme ? <Moon size={17} /> : <Sun size={17} />}
+      <span>Tema {lightTheme ? 'escuro' : 'claro'}</span>
+    </button>
+  );
+  const [track, setTrack] = useState<TrackId>('claude-code');
+  const [active, setActive] = useState<ActiveRoute>(COURSE_MODULES[0].id);
+  const [studioModuleId, setStudioModuleId] = useState<string | null>(null);
+  const [sd11Tab, setSd11Tab] = useState<SD11LabTab>('diagrama');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [completed, setCompleted] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = localStorage.getItem('curso-claude-code-completed');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const toggleComplete = (id: string) => {
+    const next = { ...completed, [id]: !completed[id] };
+    setCompleted(next);
+    try {
+      localStorage.setItem('curso-claude-code-completed', JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const allModules = [
+    ...COURSE_MODULES,
+    ...SD_MODULES,
+    ...SDN_MODULES,
+    ...OSSU_MODULES,
+    ...AI_ADVENT_MODULES,
+    ...SD11_MODULES,
+  ];
+  const trackModules =
+    track === 'claude-code'
+      ? COURSE_MODULES
+      : track === 'system-design'
+        ? SD_MODULES
+        : track === 'sd-notes'
+          ? SDN_MODULES
+          : track === 'ossu-cs-br'
+            ? OSSU_MODULES
+            : track === 'sd-11'
+              ? SD11_MODULES
+              : AI_ADVENT_MODULES;
+
+  const trackCompletedCount = trackModules.filter((m) => completed[m.id]).length;
+  const trackPct = Math.round((trackCompletedCount / trackModules.length) * 100);
+  const totalCompletedCount = allModules.filter((m) => completed[m.id]).length;
+
+  const currentIndex = trackModules.findIndex((m) => m.id === active);
+  const currentModule = currentIndex >= 0 ? trackModules[currentIndex] : null;
+  const meta = TRACK_META[track];
+
+  const navigate = (route: ActiveRoute) => {
+    setActive(route);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const switchTrack = (nextTrack: TrackId) => {
+    setTrack(nextTrack);
+    setActive(TRACK_META[nextTrack].firstRoute);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <header className="mobile-bar">
+        <span style={{ fontFamily: 'var(--font-serif)', fontSize: 20 }}>{meta.mobileTitle}</span>
+        {themeButton}
+        <button className="btn" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-controls="course-menu" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
+      </header>
+
+      <div className="app-shell" data-track={track}>
+        <aside id="course-menu" className={`sidebar ${menuOpen ? 'open' : ''}`}>
+          <div>
+            <span className="brand-badge">{meta.badge}</span>
+            <h2 className="brand-title">{meta.title}</h2>
+            <p className="brand-sub">{meta.subtitle}</p>
+            {themeButton}
+          </div>
+
+          <div>
+            <div className="nav-section-label">Trilhas do Curso</div>
+            <div className="track-switcher">
+              <button
+                className={`track-btn ${track === 'claude-code' ? 'active' : ''}`}
+                onClick={() => switchTrack('claude-code')}
+              >
+                <Cpu size={14} />
+                <span>Claude Code</span>
+              </button>
+              <button
+                className={`track-btn ${track === 'system-design' ? 'active' : ''}`}
+                onClick={() => switchTrack('system-design')}
+              >
+                <Network size={14} />
+                <span>Roadmap HLD</span>
+              </button>
+              <button
+                className={`track-btn ${track === 'sd-notes' ? 'active' : ''}`}
+                onClick={() => switchTrack('sd-notes')}
+              >
+                <Compass size={14} />
+                <span>28 Casos</span>
+              </button>
+              <button
+                className={`track-btn ${track === 'ossu-cs-br' ? 'active' : ''}`}
+                onClick={() => switchTrack('ossu-cs-br')}
+              >
+                <GraduationCap size={14} />
+                <span>Ciência Comp.</span>
+              </button>
+              <button
+                className={`track-btn ${track === 'ai-advent' ? 'active' : ''}`}
+                onClick={() => switchTrack('ai-advent')}
+              >
+                <Sparkles size={14} />
+                <span>Calendário IA</span>
+              </button>
+              <button
+                className={`track-btn ${track === 'sd-11' ? 'active' : ''}`}
+                onClick={() => switchTrack('sd-11')}
+              >
+                <Database size={14} />
+                <span>11 Conceitos</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="progress-card">
+            <div className="progress-header">
+              <span>Progresso da trilha</span>
+              <strong>
+                {trackCompletedCount}/{trackModules.length} ({trackPct}%)
+              </strong>
+            </div>
+            <div className="progress-track">
+              <div className="progress-fill" style={{ width: `${trackPct}%` }} />
+            </div>
+            <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginTop: 6 }}>
+              Total geral: {totalCompletedCount}/{allModules.length} módulos
+            </div>
+          </div>
+
+          <div>
+            <div className="nav-section-label">{meta.modulesLabel}</div>
+            <nav className="nav-list">
+              {trackModules.map((m) => (
+                <div key={m.id} style={{ display: 'contents' }}>
+                {track === 'sd-11' &&
+                  SD11_META.find((x) => x.moduleId === m.id && (x.number === '01' || x.number === '04' || x.number === '08')) && (
+                    <div className="sd11-nav-level">
+                      {SD11_META.find((x) => x.moduleId === m.id)?.level}
+                    </div>
+                  )}
+                <button
+                  key={m.id}
+                  className={`nav-item ${active === m.id ? 'active' : ''}`}
+                  onClick={() => navigate(m.id)}
+                >
+                  <span className="nav-num">{m.number}</span>
+                  <span className="nav-item-text">{m.shortTitle}</span>
+                  {completed[m.id] && (
+                    <CheckCircle2
+                      size={15}
+                      color="var(--accent-green)"
+                      style={{ flexShrink: 0, marginTop: 2 }}
+                    />
+                  )}
+                </button>
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <div className="nav-section-label">
+              {track === 'claude-code' ? 'Prática & Código' : 'Prática & Referência'}
+            </div>
+            {track === 'claude-code' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'lab' ? 'active' : ''}`}
+                  onClick={() => navigate('lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Laboratório de Decisões</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'templates' ? 'active' : ''}`}
+                  onClick={() => navigate('templates')}
+                >
+                  <FileCode2 size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Templates Copiáveis</span>
+                </button>
+              </nav>
+            )}
+            {track === 'system-design' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'sd-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('sd-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Calculadoras & Decisões</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'sd-problems' ? 'active' : ''}`}
+                  onClick={() => navigate('sd-problems')}
+                >
+                  <Layers size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Catálogo de 76 Problemas</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'sd-reference' ? 'active' : ''}`}
+                  onClick={() => navigate('sd-reference')}
+                >
+                  <BookOpen size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Planos, Números & Glossário</span>
+                </button>
+              </nav>
+            )}
+            {track === 'sd-notes' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'sdn-explorer' ? 'active' : ''}`}
+                  onClick={() => navigate('sdn-explorer')}
+                >
+                  <Layers size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Explorador dos 28 Capítulos</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'sd-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('sd-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Calculadoras & Decisões</span>
+                </button>
+              </nav>
+            )}
+            {track === 'ossu-cs-br' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'ossu-grade' ? 'active' : ''}`}
+                  onClick={() => navigate('ossu-grade')}
+                >
+                  <GraduationCap size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Grade & Pré-requisitos (35)</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'ossu-specs' ? 'active' : ''}`}
+                  onClick={() => navigate('ossu-specs')}
+                >
+                  <Compass size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Especializações & Extras</span>
+                </button>
+              </nav>
+            )}
+            {track === 'sd-11' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'sd11-overview' ? 'active' : ''}`}
+                  onClick={() => navigate('sd11-overview')}
+                >
+                  <MapIcon size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Mapa da trilha</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'sd11-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('sd11-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Laboratório (11 simuladores)</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'sd11-refs' ? 'active' : ''}`}
+                  onClick={() => navigate('sd11-refs')}
+                >
+                  <BookOpen size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Bibliografia comentada</span>
+                </button>
+              </nav>
+            )}
+            {track === 'ai-advent' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'ai-advent-calendar' ? 'active' : ''}`}
+                  onClick={() => navigate('ai-advent-calendar')}
+                >
+                  <Calendar size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Casa das 9 Janelas</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'ai-advent-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('ai-advent-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Laboratório de IA</span>
+                </button>
+              </nav>
+            )}
+          </div>
+
+          <div>
+            <div className="nav-section-label">IA & Sala Multi-Agente</div>
+            <nav className="nav-list">
+              <button
+                className={`nav-item ${active === 'openmaic' ? 'active' : ''}`}
+                onClick={() => navigate('openmaic')}
+              >
+                <Bot size={15} style={{ marginTop: 2, flexShrink: 0, color: 'var(--accent-coral)' }} />
+                <span className="nav-item-text">OpenMAIC Studio</span>
+              </button>
+            </nav>
+          </div>
+        </aside>
+
+        <main className="main-area">
+          {currentModule && (
+            <ModuleView
+              key={currentModule.id}
+              module={currentModule}
+              isCompleted={Boolean(completed[currentModule.id])}
+              onToggleComplete={() => toggleComplete(currentModule.id)}
+              onPrev={
+                currentIndex > 0
+                  ? () => navigate(trackModules[currentIndex - 1].id)
+                  : undefined
+              }
+              onNext={
+                currentIndex < trackModules.length - 1
+                  ? () => navigate(trackModules[currentIndex + 1].id)
+                  : () => navigate(meta.nextAfterModules)
+              }
+              onOpenInStudio={(modId) => {
+                setStudioModuleId(modId);
+                navigate('openmaic');
+              }}
+              onOpenLab={
+                track === 'sd-11'
+                  ? () => {
+                      const tab = SD11_META.find((x) => x.moduleId === currentModule.id)?.labTab;
+                      if (tab) setSd11Tab(tab);
+                      navigate('sd11-lab');
+                    }
+                  : undefined
+              }
+            />
+          )}
+          {active === 'lab' && <DecisionLabView />}
+          {active === 'templates' && <TemplatesView />}
+          {active === 'sd-lab' && <SystemDesignLabView />}
+          {active === 'sd-problems' && <ProblemsCatalogView />}
+          {active === 'sd-reference' && <StudyReferenceView />}
+          {active === 'sdn-explorer' && <SDNotesExplorerView />}
+          {active === 'ossu-grade' && <OssuCurriculumExplorerView />}
+          {active === 'ossu-specs' && <OssuSpecializationsView />}
+          {active === 'ai-advent-calendar' && (
+            <AIAdventCalendarView
+              completed={completed}
+              onOpenModule={(moduleId) => navigate(moduleId)}
+              onOpenLab={() => navigate('ai-advent-lab')}
+            />
+          )}
+          {active === 'ai-advent-lab' && (
+            <AIAdventLabView onBackToCalendar={() => navigate('ai-advent-calendar')} />
+          )}
+          {active === 'openmaic' && <OpenMAICView initialModuleId={studioModuleId} />}
+          {active === 'sd11-overview' && (
+            <SD11OverviewView
+              completed={completed}
+              onOpenModule={(id) => navigate(id)}
+              onOpenLab={() => navigate('sd11-lab')}
+              onOpenRefs={() => navigate('sd11-refs')}
+            />
+          )}
+          {active === 'sd11-lab' && <SD11LabView key={sd11Tab} initialTab={sd11Tab} />}
+          {active === 'sd11-refs' && <SD11ReferencesView />}
+
+          {track === 'system-design' && (
+            <footer className="course-attribution">
+              Conteúdo e diagramas da trilha System Design (Roadmap) adaptados de{' '}
+              <a
+                href="https://github.com/abhishekgoyal17/one-stop-system-design-resource"
+                target="_blank"
+                rel="noreferrer"
+              >
+                One-stop System Design Resource
+              </a>{' '}
+              por{' '}
+              <a href="https://engineering-atlas.in/" target="_blank" rel="noreferrer">
+                Engineering Atlas
+              </a>{' '}
+              sob licença{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CC BY-NC-SA 4.0
+              </a>{' '}
+              (uso educacional não comercial com atribuição).
+            </footer>
+          )}
+
+          {track === 'sd-notes' && (
+            <footer className="course-attribution">
+              Trilha 28 Casos Práticos adaptada de{' '}
+              <a
+                href="https://github.com/liquidslr/system-design-notes"
+                target="_blank"
+                rel="noreferrer"
+              >
+                liquidslr/system-design-notes
+              </a>{' '}
+              (notas de estudo baseadas em <em>System Design Interview — Vol. 1 & 2</em> de Alex Xu).
+            </footer>
+          )}
+
+          {track === 'ossu-cs-br' && (
+            <footer className="course-attribution">
+              Trilha Ciência da Computação integrada a partir de{' '}
+              <a
+                href="https://github.com/ossu/computer-science-br"
+                target="_blank"
+                rel="noreferrer"
+              >
+                ossu/computer-science-br
+              </a>{' '}
+              e{' '}
+              <a
+                href="https://github.com/Universidade-Livre/ciencia-da-computacao"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Universidade Brasileira Livre (UBL)
+              </a>{' '}
+              sob licença MIT.
+            </footer>
+          )}
+
+          {track === 'sd-11' && (
+            <footer className="course-attribution">
+              Trilha 11 Conceitos baseada em{' '}
+              <a
+                href="https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Designing Data-Intensive Applications, 2ª ed.
+              </a>{' '}
+              (Martin Kleppmann e Chris Riccomini, O'Reilly, 2026). Páginas citadas da edição em português,{' '}
+              <em>Projetando Aplicações com Uso Intensivo de Dados</em> (Novatec). Texto, diagramas e simuladores
+              são material original de estudo.
+            </footer>
+          )}
+
+          {track === 'ai-advent' && (
+            <footer className="course-attribution">
+              Trilha Fundamentos de IA em 9 Janelas adaptada para Português do Brasil a partir da
+              ideia do{' '}
+              <a
+                href="https://ai-advent-calendar.replit.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                AI Advent Calendar
+              </a>
+              , com laboratórios interativos de Tokenização, Contexto, Busca Semântica e Tool Calling.
+            </footer>
+          )}
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

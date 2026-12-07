@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "auto",
+    "autoMode": {
+      "trusted": [
+        "Permitir push para o repositório de deploy de staging (org/app-staging-deploy) ao publicar builds validados",
+        "Permitir acesso ao registro interno de pacotes npm da organização"
+      ],
+      "rules": "Sempre permita rodar testes unitários, linters e builds locais. Nunca aprove comandos destrutivos de histórico git ou acesso a credenciais pessoais."
+    },
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(~/.ssh/**)",
+      "Bash(cat .env*)",
+      "Bash(cat ~/.ssh/*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "denyRead": [
+        ".env",
+        ".env.*",
+        "~/.ssh"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "github.com",
+        "api.github.com"
+      ]
+    }
+  }
+}
