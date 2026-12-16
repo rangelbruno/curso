@@ -4,9 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "sync-jogos": "node scripts/sync-jogos.mjs",
+    "predev": "node scripts/sync-jogos.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-jogos.mjs",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:jogos": "node jogos/vila-das-palavras/test/playthrough.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.545.0",

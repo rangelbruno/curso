@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR" data-pack="cozy-pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Word Village · Vila das Palavras</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style-pack/entry.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="stage" data-ga-world data-ga-art-stage>
+    <canvas id="world" aria-label="Mapa da vila" data-ga-action-object="world"></canvas>
+
+    <header id="hud" data-ga-hud hidden>
+      <div id="who" class="ga-hud">
+        <canvas id="avatar" width="16" height="16" aria-hidden="true"></canvas>
+        <div>
+          <b id="hero-name"></b>
+          <span id="lvl"></span>
+          <div class="xpbar" aria-hidden="true"><i id="xpfill"></i></div>
+        </div>
+      </div>
+      <div id="hearts" class="ga-hud" data-ga-hud="critical" aria-label="Corações"></div>
+      <p id="goal" class="ga-hud" data-ga-goal></p>
+    </header>
+
+    <nav id="tools" hidden>
+      <button type="button" class="ga-button tool" data-panel="quests" title="Missões"><span aria-hidden="true">📜</span><small>Missões</small></button>
+      <button type="button" class="ga-button tool" data-panel="bag" title="Mochila"><span aria-hidden="true">🎒</span><small>Mochila</small></button>
+      <button type="button" class="ga-button tool" data-panel="words" title="Palavras"><span aria-hidden="true">📖</span><small>Palavras</small><b id="due-badge" hidden></b></button>
+      <button type="button" class="ga-button tool" data-panel="menu" title="Menu"><span aria-hidden="true">⚙️</span><small>Menu</small></button>
+    </nav>
+
+    <div id="toasts" aria-live="polite"></div>
+
+    <div id="pad" hidden>
+      <div class="dpad">
+        <button type="button" class="ga-button" data-dir="n" aria-label="Cima">▲</button>
+        <button type="button" class="ga-button" data-dir="w" aria-label="Esquerda">◀</button>
+        <button type="button" class="ga-button" data-dir="e" aria-label="Direita">▶</button>
+        <button type="button" class="ga-button" data-dir="s" aria-label="Baixo">▼</button>
+      </div>
+      <button type="button" class="ga-button act" id="pad-act" data-ga-action="interact" aria-label="Tocar / falar">✋</button>
+    </div>
+
+    <section id="dialog" class="ga-dialogue" hidden aria-live="polite">
+      <canvas id="portrait" width="16" height="16" aria-hidden="true"></canvas>
+      <div class="lines">
+        <b id="speaker"></b>
+        <p class="en"><span id="line-en"></span> <button type="button" class="say" id="say-en" aria-label="Ouvir em inglês">🔊</button></p>
+        <p class="pt"><span id="line-pt"></span> <button type="button" class="say" id="say-pt" aria-label="Ouvir em português">🔈</button></p>
+        <div id="choices"></div>
+      </div>
+      <button type="button" class="ga-button" data-primary id="next" data-ga-action="next">▶</button>
+    </section>
+
+    <section id="battle" hidden>
+      <div class="foe">
+        <div id="foe-hearts" class="hearts-row"></div>
+        <canvas id="foe-art" width="16" height="16" aria-hidden="true"></canvas>
+        <b id="foe-name"></b>
+      </div>
+      <div class="prompt ga-dialogue">
+        <button type="button" class="ga-button listen" id="listen" data-primary>🔊 <span>Listen!</span> <small>Ouça e escolha</small></button>
+        <p id="feedback" aria-live="assertive"></p>
+      </div>
+      <div id="cards"></div>
+      <div class="me">
+        <div id="my-hearts" class="hearts-row"></div>
+        <div class="me-actions">
+          <button type="button" class="ga-button" id="eat">🍎 <small>Comer</small></button>
+          <button type="button" class="ga-button" id="run">🏃 <small>Fugir</small></button>
+          <button type="button" class="ga-button" data-primary id="leave" hidden>Continuar ▶</button>
+        </div>
+      </div>
+      <div id="eat-menu" class="ga-menu" hidden></div>
+    </section>
+
+    <section id="panel" class="ga-menu" role="dialog" aria-modal="true" hidden>
+      <header><h2 id="panel-title"></h2><button type="button" class="ga-button" id="panel-close" aria-label="Fechar">✕</button></header>
+      <div id="panel-body"></div>
+    </section>
+
+    <section id="creator" class="ga-menu" role="dialog" aria-modal="true" hidden>
+      <h2 id="creator-title">Crie seu personagem</h2>
+      <div class="creator-grid">
+        <canvas id="preview" width="16" height="16" aria-hidden="true"></canvas>
+        <div id="creator-rows"></div>
+      </div>
+      <label class="nick">Apelido <small>(fica só neste aparelho)</small>
+        <input id="nick" maxlength="12" autocomplete="off" placeholder="Hero">
+      </label>
+      <button type="button" class="ga-button" data-primary id="begin" data-ga-action="begin">Começar! ▶</button>
+    </section>
+
+    <section id="title" class="ga-menu" data-ga-run-ready role="dialog" aria-modal="true">
+      <canvas id="title-art" width="16" height="16" aria-hidden="true"></canvas>
+      <h1 data-ga-copy="title">Word Village</h1>
+      <p class="sub">Vila das Palavras · aprenda inglês brincando</p>
+      <p class="hint">🔊 Ligue o som: as palavras são faladas em inglês.</p>
+      <div class="title-actions">
+        <button type="button" class="ga-button" data-primary data-ga-ui="start" id="continue" hidden>Continuar ▶</button>
+        <button type="button" class="ga-button" id="new-game">Novo jogo</button>
+      </div>
+      <p class="tiny">Setas/WASD andam · Espaço toca e fala · ou toque no mapa</p>
+    </section>
+  </main>
+  <script src="ga-kernel.js"></script>
+  <script src="data.js"></script>
+  <script src="rules.js"></script>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

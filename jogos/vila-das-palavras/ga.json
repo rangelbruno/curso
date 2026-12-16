@@ -1,0 +1,71 @@
+{
+  "id": "vila-das-palavras",
+  "title": "Word Village · Vila das Palavras",
+  "version": "0.1.0",
+  "template": "action-rpg",
+  "engine": "turn",
+  "genre": "Educational RPG (top-down, turn-based)",
+  "workflow": "action-rpg",
+  "entry": "game/index.html",
+  "domain": "English vocabulary for Brazilian children aged 7-10 (Cambridge Pre A1 Starters: farm animals, food, colours, numbers 1-3, village)",
+  "knowledgeGoal": "Recognise 30 spoken English words in context and recall them across days through spaced repetition.",
+  "minutes": 15,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "look": {
+    "style": "pixel",
+    "dimension": "2d",
+    "stylisation": "16x16 code-drawn sprites, warm Cozy Pixel palette.",
+    "camera": "Top-down camera following the player over a 30x20 tile village.",
+    "conceit": "A village messed up by Messies that fear English words."
+  },
+  "art": {
+    "line": "code"
+  },
+  "templateStyle": {
+    "pack": "cozy-pixel",
+    "version": 1,
+    "status": "preview"
+  },
+  "onboarding": {
+    "firstAction": "interact"
+  },
+  "i18n": {
+    "default": "pt-BR",
+    "locales": [
+      "pt-BR",
+      "en"
+    ],
+    "note": "Every line is shown in English and Portuguese at the same time (owner decision)."
+  },
+  "env": {
+    "version": 1,
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0
+      ],
+      "defaultDifficulty": 0,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        }
+      }
+    }
+  }
+}

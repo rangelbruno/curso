@@ -3,13 +3,15 @@ import { SD_MODULES } from '../data/systemDesignData';
 import { SDN_MODULES } from '../data/sdNotesData';
 import { OSSU_MODULES } from '../data/ossuCsData';
 import { AI_ADVENT_MODULES } from '../data/aiAdventData';
+import { GOOGLE_LLM_MODULES } from '../data/googleLlmData';
 
 export type CourseTrackId =
   | 'claude-code'
   | 'system-design'
   | 'sd-notes'
   | 'ossu-cs-br'
-  | 'ai-advent';
+  | 'ai-advent'
+  | 'google-llm';
 
 export interface CourseCatalogItem {
   track: CourseTrackId;
@@ -77,6 +79,12 @@ const MODULE_MARKDOWN_FILES: Record<string, string> = {
   'ai-mod-07': '../../modulos/ai-advent/07-mcp.md',
   'ai-mod-08': '../../modulos/ai-advent/08-models.md',
   'ai-mod-09': '../../modulos/ai-advent/09-tool-calling.md',
+  'llm-01': '../../modulos/google-llm/01-o-que-sao-llms.md',
+  'llm-02': '../../modulos/google-llm/02-pre-treino-e-fine-tuning.md',
+  'llm-03': '../../modulos/google-llm/03-casos-de-uso-praticos.md',
+  'llm-04': '../../modulos/google-llm/04-prompt-design-e-parametros.md',
+  'llm-05': '../../modulos/google-llm/05-prompt-tuning-e-petm.md',
+  'llm-06': '../../modulos/google-llm/06-google-cloud-e-vertex-ai.md',
 };
 
 const markdownLoaders = import.meta.glob('../../modulos/**/*.md', {
@@ -116,6 +124,13 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
   ...AI_ADVENT_MODULES.map((module) => ({
     track: 'ai-advent' as const,
     trackLabel: 'Calendário da IA (9 Janelas)',
+    module,
+    markdownPath: MODULE_MARKDOWN_FILES[module.id] ?? '',
+    filename: `${module.id}.md`,
+  })),
+  ...GOOGLE_LLM_MODULES.map((module) => ({
+    track: 'google-llm' as const,
+    trackLabel: 'Introdução a LLMs (Google)',
     module,
     markdownPath: MODULE_MARKDOWN_FILES[module.id] ?? '',
     filename: `${module.id}.md`,

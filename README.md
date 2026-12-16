@@ -1,6 +1,6 @@
 # Plataforma de Cursos em Engenharia de Software e Ciência da Computação (PT-BR)
 
-Este repositório reúne **sete trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
+Este repositório reúne **nove trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
 
 **Acesse online:** [curso.rangelbruno.org](https://curso.rangelbruno.org) (não precisa instalar nada).
 
@@ -151,6 +151,49 @@ Os `.md` são gerados a partir de `src/data/howToSpeakData.ts` com `node scripts
 ### Na plataforma
 - **Quiz** em cada módulo
 - **Checklist do Palestrante** (19 itens, cada um ligado ao módulo de origem) e **estrela de Winston** para preencher com a sua ideia
+
+---
+
+## Trilha 8 — OverTheWire Wargames (PT-BR)
+
+> Guia de estudo em Português do Brasil baseado em **[OverTheWire: Wargames](https://overthewire.org/wargames/)**. Respeitando as [regras da comunidade](https://overthewire.org/rules/), não publicamos senhas de níveis nem spoilers diretos.
+
+### Módulos — OverTheWire (`modulos/overthewire/`)
+Os `.md` são gerados a partir de `src/data/overTheWireData.ts` com `node scripts/gerar-md-overthewire.ts`. Edite o arquivo de dados, não os `.md`.
+
+1. [Mapa, Regras e SSH](modulos/overthewire/01-mapa-regras-e-ssh.md)
+2. [Bandit 0–13: Arquivos e Pipes](modulos/overthewire/02-bandit-0-13-arquivos-e-pipes.md)
+3. [Bandit 14–25: Redes, SetUID e Cron](modulos/overthewire/03-bandit-14-25-redes-setuid-e-cron.md)
+4. [Bandit 26–33: Escapes e Git](modulos/overthewire/04-bandit-26-33-escapes-e-git.md)
+5. [Natas: Segurança Web](modulos/overthewire/05-natas-seguranca-web.md)
+6. [Krypton: Criptoanálise](modulos/overthewire/06-krypton-criptoanalise.md)
+7. [Leviathan & Binários](modulos/overthewire/07-leviathan-binarios.md)
+8. [Avançados & Arquivo HES](modulos/overthewire/08-avancados-arquivo-hes.md)
+
+### Na plataforma
+- **Explorador de Wargames** com roteiro oficial interativo, filtros por categoria, busca instantânea, gerador de comando SSH/URL por nível e rastreador local de progresso
+- **Bancada Prática & Cifras**: construtor SSH (com suporte a `-i`, `IPQoS` e `-t /bin/sh`), decodificador Base64, César/ROT13 com força bruta de 26 rotações, Vigenère, Hex ↔ Texto, analisador de frequência (Krypton) e guia rápido de comandos
+- **4 diagramas SVG** e **quiz** em cada módulo
+
+---
+
+## Trilha 9 — Introdução a Large Language Models (Google Skills, PT-BR)
+
+> Baseada no curso **[Introduction to Large Language Models](https://www.skills.google/paths/118/course_templates/539)** do **Google Skills** (trilha *Beginner: Introduction to Generative AI*). Texto didático, diagramas, exemplos e laboratório desenvolvidos em Português do Brasil.
+
+### Módulos — Introdução a LLMs (`modulos/google-llm/`)
+Os `.md` são gerados a partir de `src/data/googleLlmData.ts` com `node scripts/gerar-md-google-llm.ts`. Edite o arquivo de dados, não os `.md`.
+
+1. [O que são LLMs](modulos/google-llm/01-o-que-sao-llms.md)
+2. [Pré-treino e Fine-tuning](modulos/google-llm/02-pre-treino-e-fine-tuning.md)
+3. [Casos de Uso Práticos](modulos/google-llm/03-casos-de-uso-praticos.md)
+4. [Prompt Design e Parâmetros](modulos/google-llm/04-prompt-design-e-parametros.md)
+5. [Prompt Tuning e PETM](modulos/google-llm/05-prompt-tuning-e-petm.md)
+6. [Google Cloud e Vertex AI](modulos/google-llm/06-google-cloud-e-vertex-ai.md)
+
+### Na plataforma
+- **Laboratório de Prompts & Ajuste**: bancada interativa para comparar Zero-Shot, One-Shot e Few-Shot com variação de Temperature, Top-P e Top-K (incluindo snippet equivalente do Google GenAI SDK), comparador de cenários (**Prompt Design × Prompt Tuning × Fine-Tuning**) e glossário filtrável de 12 termos
+- **6 diagramas SVG** e **quiz** em cada módulo
 
 ---
 

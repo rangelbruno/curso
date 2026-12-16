@@ -15,3 +15,9 @@ openmaic/
 .playwright-mcp/
 *.log
 .DS_Store
+
+# Jogos: cópia gerada por scripts/sync-jogos.mjs (fonte em jogos/)
+public/jogos/
+
+# Prints de QA gerados pelos testes dos jogos
+jogos/*/qa/shots/

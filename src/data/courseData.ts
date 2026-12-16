@@ -53,7 +53,9 @@ export interface CourseModule {
     | 'ai-mcp'
     | 'ai-models'
     | 'ai-tool-calling'
-    | `sd11-${string}`;
+    | `sd11-${string}`
+    | `otw-${string}`
+    | `llm-${string}`;
   heroDiagram?: {
     src: string;
     alt: string;

@@ -43,6 +43,7 @@ const TRACK_LABELS: { id: CourseTrackId; label: string }[] = [
   { id: 'sd-notes', label: '28 Casos Práticos' },
   { id: 'ossu-cs-br', label: 'Ciência da Computação (OSSU)' },
   { id: 'ai-advent', label: 'Calendário da IA (9 Janelas)' },
+  { id: 'google-llm', label: 'Introdução a LLMs (Google)' },
 ];
 
 export function OpenMAICView({ initialModuleId }: OpenMAICViewProps) {

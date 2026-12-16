@@ -12,6 +12,8 @@ O **conteúdo** (textos, tabelas, quizzes, diagramas e módulos em Markdown) seg
 | 5 — Fundamentos de IA em 9 Janelas | Texto próprio, inspirado no [AI Advent Calendar](https://ai-advent-calendar.replit.app/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) para o texto próprio. |
 | 6 — 11 Conceitos de System Design | Material original. Cita *Designing Data-Intensive Applications*, 2ª ed. (Kleppmann e Riccomini), sem reproduzir o livro. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) |
 | 7 — Como Falar | Texto próprio, baseado na aula [How To Speak](https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/), de Patrick Winston (MIT OpenCourseWare). Citações traduzidas da transcrição. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR), herdada da fonte. Uso não comercial. |
+| 8 — OverTheWire Wargames | Guia próprio em PT-BR baseado na documentação pública de [OverTheWire Wargames](https://overthewire.org/wargames/), sem reproduzir senhas ou binários originais. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) para o texto próprio. Direitos dos jogos pertencem ao OverTheWire e respectivos autores. |
+| 9 — Introdução a Large Language Models | Texto didático próprio em PT-BR baseado na ementa pública do curso [Introduction to Large Language Models](https://www.skills.google/paths/118/course_templates/539) (Google Skills, Trilha 118). | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR) para o texto próprio. Direitos de marca e curso original pertencem ao Google. |
 
 Para reutilizar o conteúdo CC BY-SA: cite "rangelbruno/curso", indique as mudanças e compartilhe sob a mesma licença.
 

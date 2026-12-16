@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": {
+    "prompt": "RPG educativo 2D voltado ao aprendizado de inglês para crianças de 7 a 10 anos: mundo explorável pixel art, personagem personalizável, NPCs com diálogos em inglês e português, missões e inventário, combate por turnos integrado ao aprendizado, vocabulário contextualizado, progressão adaptativa, XP/níveis/recompensas, revisão espaçada, pronúncia, salvamento local. Aprendizado integrado às mecânicas, sem virar questionário.",
+    "kickoff": {
+      "area": "Vila e fazenda",
+      "combat": "Feitiço por áudio",
+      "reading": "Texto bilíngue sempre",
+      "base": "Action RPG + Cozy Pixel"
+    }
+  },
+  "ruleSources": [
+    {
+      "id": "cambridge-starters",
+      "publisher": "Cambridge University Press & Assessment",
+      "version": "Pre A1 Starters / A1 Movers word lists",
+      "summary": "Words chosen for the Pre A1 level. Not yet checked word by word against the official list (pending).",
+      "scope": "public"
+    },
+    {
+      "id": "leitner",
+      "publisher": "Leitner, S. (1972) So lernt man lernen",
+      "version": "5 boxes",
+      "summary": "Words move up one box only when answered correctly on or after their due day; a miss returns them to box 1.",
+      "scope": "public"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "owner",
+      "text": "Create a character (skin, hair, shirt, nickname) before playing; hats unlock as rewards.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "look-skin-2",
+          "look-hair-1",
+          "begin"
+        ],
+        "expect": "s.look.skin === 2 && s.mode === 'dialog'"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "owner",
+      "text": "Touching an object in the world teaches its word (EN text + PT text + English voice).",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "owner",
+      "text": "Combat: hear an English word and pick the matching picture; correct = damage (harder words hit harder), wrong = lose a heart and see/hear the correction.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "text": "Spaced repetition: a word promotes at most once per due day; wrong answers return it to box 1 and it is asked again in the same battle.",
+      "check": {
+        "kind": "test",
+        "file": "test/playthrough.mjs"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "owner",
+      "text": "Adaptive difficulty: 2 to 4 picture choices and same-category distractors depending on recent accuracy.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "owner",
+      "text": "Five quests (words, eggs and counting, deliver milk+apple, deliver colored flowers, boss) give XP, levels and hats.",
+      "check": {
+        "kind": "test",
+        "file": "test/playthrough.mjs"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "owner",
+      "text": "Progress saves locally (localStorage) and continues on the next visit; nothing is sent over the network.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

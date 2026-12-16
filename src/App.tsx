@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, BookOpen,
   Bot,
+  BrainCircuit,
   Calendar,
   CheckCircle2,
   Download,
@@ -9,6 +10,7 @@ import {
   Cpu,
   FileCode2,
   FlaskConical,
+  Gamepad2,
   GraduationCap,
   Layers,
   Map as MapIcon,
@@ -20,6 +22,7 @@ import {
   Network,
   Database,
   Sparkles,
+  Terminal,
   X,
 } from 'lucide-react';
 import { COURSE_MODULES } from './data/courseData';
@@ -29,6 +32,8 @@ import { OSSU_MODULES } from './data/ossuCsData';
 import { AI_ADVENT_MODULES } from './data/aiAdventData';
 import { SD11_META, SD11_MODULES, type SD11LabTab } from './data/sd11Data';
 import { HTS_MODULES } from './data/howToSpeakData';
+import { OTW_MODULES } from './data/overTheWireData';
+import { GOOGLE_LLM_MODULES } from './data/googleLlmData';
 import { ModuleView } from './components/ModuleView';
 import { DecisionLabView, TemplatesView } from './components/DecisionLab';
 import { SystemDesignLabView } from './components/SystemDesignLab';
@@ -44,8 +49,11 @@ import { OpenMAICView } from './components/OpenMAICView';
 import { SD11LabView } from './components/SD11Lab';
 import { SD11OverviewView, SD11ReferencesView } from './components/SD11Reference';
 import { HowToSpeakPracticeView } from './components/HowToSpeakPractice';
+import { OverTheWireHubView } from './components/OverTheWireHub';
+import { OverTheWireLabView } from './components/OverTheWireLab';
+import { GoogleLLMLabView } from './components/GoogleLLMLab';
 
-type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11' | 'como-falar';
+type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11' | 'como-falar' | 'overthewire' | 'google-llm';
 type ActiveRoute = string;
 
 const TRACK_META: Record<
@@ -123,6 +131,24 @@ const TRACK_META: Record<
     firstRoute: HTS_MODULES[0].id,
     nextAfterModules: 'hts-pratica',
   },
+  overthewire: {
+    badge: 'OverTheWire • PT-BR',
+    title: 'OverTheWire Wargames',
+    subtitle: 'Baseado em overthewire.org/wargames — Linux, Web, Cripto e Binários',
+    mobileTitle: 'OverTheWire — PT-BR',
+    modulesLabel: 'Módulos 01–08 — Wargames',
+    firstRoute: 'otw-hub',
+    nextAfterModules: 'otw-lab',
+  },
+  'google-llm': {
+    badge: 'Google Skills · Course 539 • PT-BR',
+    title: 'Introdução a LLMs',
+    subtitle: 'Baseado em Google Skills (Trilha 118: Introduction to Generative AI)',
+    mobileTitle: 'Google Skills — LLMs',
+    modulesLabel: 'Módulos 01–06 — LLMs',
+    firstRoute: GOOGLE_LLM_MODULES[0].id,
+    nextAfterModules: 'llm-lab',
+  },
 };
 
 export function App() {
@@ -184,6 +210,8 @@ export function App() {
     ...AI_ADVENT_MODULES,
     ...SD11_MODULES,
     ...HTS_MODULES,
+    ...OTW_MODULES,
+    ...GOOGLE_LLM_MODULES,
   ];
   const trackModules =
     track === 'claude-code'
@@ -198,7 +226,11 @@ export function App() {
               ? SD11_MODULES
               : track === 'como-falar'
                 ? HTS_MODULES
-                : AI_ADVENT_MODULES;
+                : track === 'overthewire'
+                  ? OTW_MODULES
+                  : track === 'google-llm'
+                    ? GOOGLE_LLM_MODULES
+                    : AI_ADVENT_MODULES;
 
   const trackCompletedCount = trackModules.filter((m) => completed[m.id]).length;
   const trackPct = Math.round((trackCompletedCount / trackModules.length) * 100);
@@ -207,7 +239,7 @@ export function App() {
   const currentIndex = trackModules.findIndex((m) => m.id === active);
   const currentModule = currentIndex >= 0 ? trackModules[currentIndex] : null;
   const meta = TRACK_META[track];
-  const TrackIcon = { "claude-code": Cpu, "system-design": Network, "sd-notes": Layers, "ossu-cs-br": GraduationCap, "ai-advent": Sparkles, "sd-11": Database, "como-falar": Mic }[track];
+  const TrackIcon = { "claude-code": Cpu, "system-design": Network, "sd-notes": Layers, "ossu-cs-br": GraduationCap, "ai-advent": Sparkles, "sd-11": Database, "como-falar": Mic, overthewire: Terminal, "google-llm": BrainCircuit }[track];
 
   const navigate = (route: ActiveRoute) => {
     setActive(route);
@@ -232,6 +264,8 @@ export function App() {
       ['ai-advent', Sparkles, 'Fundamentos de IA', 'Inteligência artificial', AI_ADVENT_MODULES.length],
       ['sd-11', Database, '11 Conceitos de System Design', 'Sistemas distribuídos', SD11_MODULES.length],
       ['como-falar', Mic, 'Como Falar', 'Comunicação e oratória', HTS_MODULES.length],
+      ['overthewire', Terminal, 'OverTheWire Wargames', 'Segurança, Linux, Web e CTF', OTW_MODULES.length],
+      ['google-llm', BrainCircuit, 'Introdução a LLMs (Google)', 'Modelos grandes, prompts e Vertex AI', GOOGLE_LLM_MODULES.length],
     ] as const;
     return <div className="campus">
       <header className="campus-top"><strong><AudioLines /> Atlas<span> / </span>Academia</strong>{themeButton}</header>
@@ -251,6 +285,15 @@ export function App() {
             <small>TRILHA {String(index + 1).padStart(2, '0')}</small><h3>{title}</h3><p>{description}</p>
             <span className="card-count"><BookOpen size={14}/>{count} módulos</span>
           </button>)}</div></section>
+        <section id="jogos"><header className="catalog-head"><h2>Área de Jogos</h2><small>aprender jogando · feito com Game-Anything</small></header>
+        <div className="catalog-grid games">
+          <a className="catalog-card game-card" href="/jogos/vila-das-palavras/index.html">
+            <div className="card-top"><Gamepad2 size={25}/><ArrowUpRight size={18}/></div>
+            <small>JOGO 01 · 7 A 10 ANOS</small><h3>Word Village · Vila das Palavras</h3>
+            <p>RPG em pixel art para aprender inglês: explore a vila, ajude os moradores e vença as Bagunças com palavras.</p>
+            <span className="card-count"><BookOpen size={14}/>30 palavras · 5 missões</span>
+          </a>
+        </div></section>
         <SiteFooter />
       </main></div>;
   }
@@ -438,6 +481,35 @@ export function App() {
                 </button>
               </nav>
             )}
+            {track === 'overthewire' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'otw-hub' ? 'active' : ''}`}
+                  onClick={() => navigate('otw-hub')}
+                >
+                  <MapIcon size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Explorador de Wargames</span>
+                </button>
+                <button
+                  className={`nav-item ${active === 'otw-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('otw-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Bancada SSH & Cifras</span>
+                </button>
+              </nav>
+            )}
+            {track === 'google-llm' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'llm-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('llm-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Laboratório de Prompts & Ajuste</span>
+                </button>
+              </nav>
+            )}
             {track === 'ai-advent' && (
               <nav className="nav-list">
                 <button
@@ -507,7 +579,11 @@ export function App() {
                       if (tab) setSd11Tab(tab);
                       navigate('sd11-lab');
                     }
-                  : undefined
+                  : track === 'overthewire'
+                    ? () => navigate('otw-lab')
+                    : track === 'google-llm'
+                      ? () => navigate('llm-lab')
+                      : undefined
               }
             />
           )}
@@ -541,6 +617,16 @@ export function App() {
           {active === 'sd11-lab' && <SD11LabView key={sd11Tab} initialTab={sd11Tab} />}
           {active === 'sd11-refs' && <SD11ReferencesView />}
           {active === 'hts-pratica' && <HowToSpeakPracticeView onOpenModule={(id) => navigate(id)} />}
+          {active === 'otw-hub' && (
+            <OverTheWireHubView
+              onOpenModule={(id) => navigate(id)}
+              onOpenLab={() => navigate('otw-lab')}
+            />
+          )}
+          {active === 'otw-lab' && <OverTheWireLabView onBackToHub={() => navigate('otw-hub')} />}
+          {active === 'llm-lab' && (
+            <GoogleLLMLabView onBackToModules={() => navigate(GOOGLE_LLM_MODULES[0].id)} />
+          )}
 
           {track === 'system-design' && (
             <footer className="course-attribution">
@@ -646,6 +732,36 @@ export function App() {
                 AI Advent Calendar
               </a>
               , com laboratórios interativos de Tokenização, Contexto, Busca Semântica e Tool Calling.
+            </footer>
+          )}
+
+          {track === 'overthewire' && (
+            <footer className="course-attribution">
+              Guia de estudo e interface em PT-BR baseados nos{' '}
+              <a href="https://overthewire.org/wargames/" target="_blank" rel="noreferrer">
+                OverTheWire Wargames
+              </a>
+              . Os servidores, desafios e conteúdos originais pertencem à comunidade OverTheWire e aos respectivos autores.
+              Respeitando as{' '}
+              <a href="https://overthewire.org/rules/" target="_blank" rel="noreferrer">
+                regras da comunidade
+              </a>
+              , este curso não publica senhas de níveis nem spoilers diretos.
+            </footer>
+          )}
+
+          {track === 'google-llm' && (
+            <footer className="course-attribution">
+              Trilha em PT-BR baseada no curso{' '}
+              <a
+                href="https://www.skills.google/paths/118/course_templates/539"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Introduction to Large Language Models
+              </a>{' '}
+              do Google Skills (trilha <em>Beginner: Introduction to Generative AI</em>). Texto didático, diagramas,
+              exemplos e simulador desenvolvidos originalmente em Português do Brasil para fins educacionais.
             </footer>
           )}
 
