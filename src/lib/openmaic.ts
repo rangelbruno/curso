@@ -4,6 +4,7 @@ import { SDN_MODULES } from '../data/sdNotesData';
 import { OSSU_MODULES } from '../data/ossuCsData';
 import { AI_ADVENT_MODULES } from '../data/aiAdventData';
 import { GOOGLE_LLM_MODULES } from '../data/googleLlmData';
+import { AI_SKILLS_MODULES } from '../data/aiSkillsData';
 
 export type CourseTrackId =
   | 'claude-code'
@@ -11,7 +12,8 @@ export type CourseTrackId =
   | 'sd-notes'
   | 'ossu-cs-br'
   | 'ai-advent'
-  | 'google-llm';
+  | 'google-llm'
+  | 'ai-skills';
 
 export interface CourseCatalogItem {
   track: CourseTrackId;
@@ -85,6 +87,12 @@ const MODULE_MARKDOWN_FILES: Record<string, string> = {
   'llm-04': '../../modulos/google-llm/04-prompt-design-e-parametros.md',
   'llm-05': '../../modulos/google-llm/05-prompt-tuning-e-petm.md',
   'llm-06': '../../modulos/google-llm/06-google-cloud-e-vertex-ai.md',
+  'ais-01': '../../modulos/ai-skills/01-estrategia-e-panorama.md',
+  'ais-02': '../../modulos/ai-skills/02-passo-01-linha-de-base.md',
+  'ais-03': '../../modulos/ai-skills/03-passo-02-ia-no-fluxo.md',
+  'ais-04': '../../modulos/ai-skills/04-passo-03-confianca.md',
+  'ais-05': '../../modulos/ai-skills/05-passo-04-ensino-flexivel.md',
+  'ais-06': '../../modulos/ai-skills/06-passo-05-marcos-e-badges.md',
 };
 
 const markdownLoaders = import.meta.glob('../../modulos/**/*.md', {
@@ -131,6 +139,13 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
   ...GOOGLE_LLM_MODULES.map((module) => ({
     track: 'google-llm' as const,
     trackLabel: 'Introdução a LLMs (Google)',
+    module,
+    markdownPath: MODULE_MARKDOWN_FILES[module.id] ?? '',
+    filename: `${module.id}.md`,
+  })),
+  ...AI_SKILLS_MODULES.map((module) => ({
+    track: 'ai-skills' as const,
+    trackLabel: 'Playbook de Habilidades em IA',
     module,
     markdownPath: MODULE_MARKDOWN_FILES[module.id] ?? '',
     filename: `${module.id}.md`,

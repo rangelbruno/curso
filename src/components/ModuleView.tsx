@@ -31,6 +31,7 @@ import { AIAdventVisual } from './AIAdventVisual';
 import { SD11Diagram } from './SD11Visual';
 import { OverTheWireDiagram } from './OverTheWireVisual';
 import { GoogleLLMDiagram } from './GoogleLLMVisual';
+import { AISkillsDiagram } from './AISkillsVisual';
 
 interface ModuleViewProps {
   trackIcon: LucideIcon;
@@ -118,6 +119,7 @@ export function ModuleView({
         if (module.diagram?.startsWith('sd11-')) return <SD11Diagram id={module.diagram} />;
         if (module.diagram?.startsWith('otw-')) return <OverTheWireDiagram id={module.diagram} />;
         if (module.diagram?.startsWith('llm-')) return <GoogleLLMDiagram id={module.diagram} />;
+        if (module.diagram?.startsWith('ais-')) return <AISkillsDiagram id={module.diagram} />;
         return null;
     }
   };

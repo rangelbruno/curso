@@ -55,7 +55,9 @@ export interface CourseModule {
     | 'ai-tool-calling'
     | `sd11-${string}`
     | `otw-${string}`
-    | `llm-${string}`;
+    | `llm-${string}`
+    | `uh-${string}`
+    | `ais-${string}`;
   heroDiagram?: {
     src: string;
     alt: string;

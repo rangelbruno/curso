@@ -44,6 +44,7 @@ const TRACK_LABELS: { id: CourseTrackId; label: string }[] = [
   { id: 'ossu-cs-br', label: 'Ciência da Computação (OSSU)' },
   { id: 'ai-advent', label: 'Calendário da IA (9 Janelas)' },
   { id: 'google-llm', label: 'Introdução a LLMs (Google)' },
+  { id: 'ai-skills', label: 'Playbook de Habilidades em IA' },
 ];
 
 export function OpenMAICView({ initialModuleId }: OpenMAICViewProps) {

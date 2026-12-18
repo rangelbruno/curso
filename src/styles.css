@@ -637,7 +637,8 @@ th {
   letter-spacing: 0.04em;
 }
 
-.num-input {
+.num-input,
+.text-input {
   background: var(--bg);
   border: 1px solid var(--border-strong);
   color: var(--text);
@@ -648,7 +649,12 @@ th {
   outline: none;
 }
 
-.num-input:focus {
+.text-input {
+  font-family: var(--font-sans);
+}
+
+.num-input:focus,
+.text-input:focus {
   border-color: var(--accent-blue);
 }
 
@@ -2664,6 +2670,7 @@ th {
 /* ───────────── Trilha 8 — OverTheWire Wargames ───────────── */
 .app-shell[data-track="overthewire"] { --cover: #8de6b8; }
 .app-shell[data-track="google-llm"] { --cover: #9ec5ff; }
+.app-shell[data-track="ai-skills"] { --cover: #f2c6a0; }
 
 .otw-section-head {
   display: flex;

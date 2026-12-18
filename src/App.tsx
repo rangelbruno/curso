@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, BookOpen,
+  ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Award, BookOpen,
   Bot,
   BrainCircuit,
   Calendar,
@@ -34,6 +34,7 @@ import { SD11_META, SD11_MODULES, type SD11LabTab } from './data/sd11Data';
 import { HTS_MODULES } from './data/howToSpeakData';
 import { OTW_MODULES } from './data/overTheWireData';
 import { GOOGLE_LLM_MODULES } from './data/googleLlmData';
+import { AI_SKILLS_MODULES } from './data/aiSkillsData';
 import { ModuleView } from './components/ModuleView';
 import { DecisionLabView, TemplatesView } from './components/DecisionLab';
 import { SystemDesignLabView } from './components/SystemDesignLab';
@@ -52,8 +53,9 @@ import { HowToSpeakPracticeView } from './components/HowToSpeakPractice';
 import { OverTheWireHubView } from './components/OverTheWireHub';
 import { OverTheWireLabView } from './components/OverTheWireLab';
 import { GoogleLLMLabView } from './components/GoogleLLMLab';
+import { AISkillsLabView } from './components/AISkillsLab';
 
-type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11' | 'como-falar' | 'overthewire' | 'google-llm';
+type TrackId = 'claude-code' | 'system-design' | 'sd-notes' | 'ossu-cs-br' | 'ai-advent' | 'sd-11' | 'como-falar' | 'overthewire' | 'google-llm' | 'ai-skills';
 type ActiveRoute = string;
 
 const TRACK_META: Record<
@@ -149,6 +151,15 @@ const TRACK_META: Record<
     firstRoute: GOOGLE_LLM_MODULES[0].id,
     nextAfterModules: 'llm-lab',
   },
+  'ai-skills': {
+    badge: 'Google Cloud · AI Skills Playbook • PT-BR',
+    title: 'Playbook de Habilidades em IA',
+    subtitle: 'Baseado em The AI skills playbook (Google Cloud)',
+    mobileTitle: 'AI Skills Playbook',
+    modulesLabel: 'Módulos 01–06 — 5 Passos',
+    firstRoute: AI_SKILLS_MODULES[0].id,
+    nextAfterModules: 'ais-lab',
+  },
 };
 
 export function App() {
@@ -212,6 +223,7 @@ export function App() {
     ...HTS_MODULES,
     ...OTW_MODULES,
     ...GOOGLE_LLM_MODULES,
+    ...AI_SKILLS_MODULES,
   ];
   const trackModules =
     track === 'claude-code'
@@ -230,7 +242,9 @@ export function App() {
                   ? OTW_MODULES
                   : track === 'google-llm'
                     ? GOOGLE_LLM_MODULES
-                    : AI_ADVENT_MODULES;
+                    : track === 'ai-skills'
+                      ? AI_SKILLS_MODULES
+                      : AI_ADVENT_MODULES;
 
   const trackCompletedCount = trackModules.filter((m) => completed[m.id]).length;
   const trackPct = Math.round((trackCompletedCount / trackModules.length) * 100);
@@ -239,7 +253,7 @@ export function App() {
   const currentIndex = trackModules.findIndex((m) => m.id === active);
   const currentModule = currentIndex >= 0 ? trackModules[currentIndex] : null;
   const meta = TRACK_META[track];
-  const TrackIcon = { "claude-code": Cpu, "system-design": Network, "sd-notes": Layers, "ossu-cs-br": GraduationCap, "ai-advent": Sparkles, "sd-11": Database, "como-falar": Mic, overthewire: Terminal, "google-llm": BrainCircuit }[track];
+  const TrackIcon = { "claude-code": Cpu, "system-design": Network, "sd-notes": Layers, "ossu-cs-br": GraduationCap, "ai-advent": Sparkles, "sd-11": Database, "como-falar": Mic, overthewire: Terminal, "google-llm": BrainCircuit, "ai-skills": Award }[track];
 
   const navigate = (route: ActiveRoute) => {
     setActive(route);
@@ -266,6 +280,7 @@ export function App() {
       ['como-falar', Mic, 'Como Falar', 'Comunicação e oratória', HTS_MODULES.length],
       ['overthewire', Terminal, 'OverTheWire Wargames', 'Segurança, Linux, Web e CTF', OTW_MODULES.length],
       ['google-llm', BrainCircuit, 'Introdução a LLMs (Google)', 'Modelos grandes, prompts e Vertex AI', GOOGLE_LLM_MODULES.length],
+      ['ai-skills', Award, 'Playbook de Habilidades em IA', 'Estratégia em 5 passos para equipes prontas para IA', AI_SKILLS_MODULES.length],
     ] as const;
     return <div className="campus">
       <header className="campus-top"><strong><AudioLines /> Atlas<span> / </span>Academia</strong>{themeButton}</header>
@@ -510,6 +525,17 @@ export function App() {
                 </button>
               </nav>
             )}
+            {track === 'ai-skills' && (
+              <nav className="nav-list">
+                <button
+                  className={`nav-item ${active === 'ais-lab' ? 'active' : ''}`}
+                  onClick={() => navigate('ais-lab')}
+                >
+                  <FlaskConical size={15} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <span className="nav-item-text">Diagnóstico, Cursos & Checklist</span>
+                </button>
+              </nav>
+            )}
             {track === 'ai-advent' && (
               <nav className="nav-list">
                 <button
@@ -583,7 +609,9 @@ export function App() {
                     ? () => navigate('otw-lab')
                     : track === 'google-llm'
                       ? () => navigate('llm-lab')
-                      : undefined
+                      : track === 'ai-skills'
+                        ? () => navigate('ais-lab')
+                        : undefined
               }
             />
           )}
@@ -626,6 +654,9 @@ export function App() {
           {active === 'otw-lab' && <OverTheWireLabView onBackToHub={() => navigate('otw-hub')} />}
           {active === 'llm-lab' && (
             <GoogleLLMLabView onBackToModules={() => navigate(GOOGLE_LLM_MODULES[0].id)} />
+          )}
+          {active === 'ais-lab' && (
+            <AISkillsLabView onBackToModules={() => navigate(AI_SKILLS_MODULES[0].id)} />
           )}
 
           {track === 'system-design' && (
@@ -762,6 +793,28 @@ export function App() {
               </a>{' '}
               do Google Skills (trilha <em>Beginner: Introduction to Generative AI</em>). Texto didático, diagramas,
               exemplos e simulador desenvolvidos originalmente em Português do Brasil para fins educacionais.
+            </footer>
+          )}
+
+          {track === 'ai-skills' && (
+            <footer className="course-attribution">
+              Trilha em PT-BR baseada no guia{' '}
+              <a
+                href="https://services.google.com/fh/files/misc/the-ai-skills-playbook.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                The AI skills playbook
+              </a>{' '}
+              do Google Cloud (<em>Your guide to building an AI-ready workforce</em>), com links para os 10 cursos no{' '}
+              <a href="https://www.skills.google/" target="_blank" rel="noreferrer">
+                Google Skills
+              </a>{' '}
+              e{' '}
+              <a href="https://grow.google/certificates/data-analytics/" target="_blank" rel="noreferrer">
+                Grow with Google
+              </a>
+              . Texto didático, diagramas e laboratório desenvolvidos em Português do Brasil para fins educacionais.
             </footer>
           )}
 

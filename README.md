@@ -1,6 +1,6 @@
 # Plataforma de Cursos em Engenharia de Software e Ciência da Computação (PT-BR)
 
-Este repositório reúne **nove trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
+Este repositório reúne **dez trilhas completas** em Português do Brasil com módulos teóricos em Markdown, diagramas arquiteturais, laboratórios interativos, simuladores e templates práticos em uma plataforma web única (React + Vite + TypeScript).
 
 **Acesse online:** [curso.rangelbruno.org](https://curso.rangelbruno.org) (não precisa instalar nada).
 
@@ -193,6 +193,26 @@ Os `.md` são gerados a partir de `src/data/googleLlmData.ts` com `node scripts/
 
 ### Na plataforma
 - **Laboratório de Prompts & Ajuste**: bancada interativa para comparar Zero-Shot, One-Shot e Few-Shot com variação de Temperature, Top-P e Top-K (incluindo snippet equivalente do Google GenAI SDK), comparador de cenários (**Prompt Design × Prompt Tuning × Fine-Tuning**) e glossário filtrável de 12 termos
+- **6 diagramas SVG** e **quiz** em cada módulo
+
+---
+
+## Trilha 10 — Playbook de Habilidades em IA (Google Cloud, PT-BR)
+
+> Baseada no guia **[The AI skills playbook](https://services.google.com/fh/files/misc/the-ai-skills-playbook.pdf)** (*Your guide to building an AI-ready workforce*) do **Google Cloud**. Texto didático, diagramas, diagnóstico interativo e catálogo dos 10 cursos desenvolvidos em Português do Brasil.
+
+### Módulos — AI Skills Playbook (`modulos/ai-skills/`)
+Os `.md` são gerados a partir de `src/data/aiSkillsData.ts` com `node scripts/gerar-md-ai-skills.ts`. Edite o arquivo de dados, não os `.md`.
+
+1. [Estratégia e Panorama](modulos/ai-skills/01-estrategia-e-panorama.md)
+2. [Passo 01: Linha de Base](modulos/ai-skills/02-passo-01-linha-de-base.md)
+3. [Passo 02: IA no Fluxo](modulos/ai-skills/03-passo-02-ia-no-fluxo.md)
+4. [Passo 03: Confiança](modulos/ai-skills/04-passo-03-confianca.md)
+5. [Passo 04: Ensino Flexível](modulos/ai-skills/05-passo-04-ensino-flexivel.md)
+6. [Passo 05: Marcos e Badges](modulos/ai-skills/06-passo-05-marcos-e-badges.md)
+
+### Na plataforma
+- **Laboratório de Estratégia & Adoção em IA**: simulador de prontidão (Baseline) com geração automática de plano 30–60–90 dias copiável em Markdown, catálogo filtrável dos 10 cursos oficiais do playbook (Google Skills e Grow with Google), checklist persistente dos 10 lembretes (*Remember to*) e tabela de benchmarks de pesquisa
 - **6 diagramas SVG** e **quiz** em cada módulo
 
 ---
